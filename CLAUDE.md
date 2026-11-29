@@ -74,5 +74,6 @@
 ## 注意
 
 - 這是公開 repo：不要放客戶資料、內部文件、個人資訊或有版權疑慮的內容（例如下載的書籍）。
+- `.gitattributes` 把 `CLAUDE.md`、`INDEX.md`、`CHANGELOG.md` 設為 `export-ignore`：檔案仍在 repo，但 Release 附的 Source code 壓縮檔不含它們。新增維護用檔案時一併加進去。
 - 有 `.nojekyll`，GitHub 不會跑 Jekyll；`README.md` 只在 GitHub repo 頁面顯示，網站首頁是 `README.html`。
 - 修改既有 HTML 時保留它原本的行尾（有些檔是 CRLF）；`sed -i` 會把 CRLF 變 LF，改用 Edit 工具或以 `newline=''` 讀寫。

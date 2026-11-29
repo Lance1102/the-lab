@@ -1,0 +1,6 @@
+# Maintenance files stay in the repo but are left out of release source archives
+# (GitHub's "Source code (zip / tar.gz)" and git archive).
+CLAUDE.md export-ignore
+INDEX.md export-ignore
+CHANGELOG.md export-ignore
+.gitattributes export-ignore
