@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>document.documentElement.classList.add('js');</script>
-<title>Doc88全能下載助手</title>
-<meta name="description" content="手把手教你在 Chrome / Edge 以「開發人員模式」載入解壓縮（未封裝）的瀏覽器擴充功能，包含五個圖文安裝步驟與外掛功能示範影片。">
+<title>Doc88全能下載助手 v1.2.0</title>
+<meta name="description" content="Doc88全能下載助手 v1.2.0：在 Chrome / Edge 以「開發人員模式」載入解壓縮（未封裝）的瀏覽器擴充功能，包含互動操作示範、版本更新與五個圖文安裝步驟。">
 
 <!-- Open Graph / 分享預覽 -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Doc88全能下載助手">
-<meta property="og:description" content="在 Chrome / Edge 以開發人員模式手動安裝擴充功能的完整圖文步驟與外掛功能示範影片。">
-<meta property="og:image" content="https://i.ytimg.com/vi/N-D6u2FLUOo/hqdefault.jpg">
+<meta property="og:title" content="Doc88全能下載助手 v1.2.0">
+<meta property="og:description" content="在 Chrome / Edge 以開發人員模式手動安裝擴充功能的完整圖文步驟，附互動操作示範與版本更新說明。">
+<meta property="og:image" content="https://lance1102.github.io/the-lab/doc88_crewler/images/05.png">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,47 +161,460 @@
   }
   .section-head p { color: var(--muted); margin: 10px auto 0; max-width: 560px; }
 
-  /* ---------- Video ---------- */
-  #video { background: linear-gradient(180deg, #fff, var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .video-embed {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000;
+  /* ---------- Version badge ---------- */
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .ver-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    transition: border-color .15s ease;
+  }
+  .ver-badge:hover { border-color: var(--accent); text-decoration: none; }
+  .ver-badge svg { width: 15px; height: 15px; color: var(--accent-dark); }
+  .ver-badge .ver-date { color: var(--muted); font-weight: 500; }
+
+  /* ---------- What's new ---------- */
+  #whatsnew { border-top: 1px solid var(--line); }
+  .releases { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .release {
+    background: var(--card);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 22px 24px 18px;
+  }
+  .release.is-latest { border-color: rgba(234,90,45,.35); box-shadow: var(--shadow-md); }
+  .release-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; }
+  .release-ver { font-size: 21px; font-weight: 900; color: var(--accent-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .release-date { color: var(--muted); font-size: 13.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .release-tag { font-size: 12px; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+  .release-sum { margin: 0 0 8px; font-weight: 700; font-size: 15.5px; }
+  .release ul { margin: 0; padding-left: 1.15em; color: var(--muted); font-size: 14.5px; }
+  .release li { margin: 5px 0; }
+  .release li::marker { color: var(--accent); }
+  .release li b { color: var(--ink); font-weight: 700; }
+
+  /* ---------- Interactive demo ---------- */
+  #demo { background: linear-gradient(180deg, #fff, var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .demo { --demo-step: .38s; }
+
+  .demo-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .demo-chip {
+    position: relative;
     overflow: hidden;
-    box-shadow: var(--shadow-lg);
-  }
-  .video-embed .video-iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .video-play {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    padding: 0; border: 0; margin: 0;
+    display: flex; align-items: center; gap: 9px;
+    min-width: 0;
+    padding: 9px 12px 11px 9px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    font: inherit; font-size: 14px; font-weight: 500; color: var(--ink);
+    text-align: left;
     cursor: pointer;
-    background: #000;
-    display: block;
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease, scale .15s ease;
   }
-  .video-play .video-thumb {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    opacity: .82;
-    transition: opacity .25s ease, transform .4s ease;
+  .demo-chip:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
+  .demo-chip:active { scale: .98; }
+  .demo-chip .n {
+    flex: none;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent-dark);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 13px;
   }
-  .video-play:hover .video-thumb { opacity: .68; transform: scale(1.03); }
-  .play-icon {
+  .demo-chip .t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .demo-chip .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+  .demo-chip .bar i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left center; scale: var(--p, 0) 1; }
+  .demo-chip[aria-current="step"] { border-color: var(--accent); background: var(--accent-softer); font-weight: 700; }
+  .demo-chip[aria-current="step"] .n { background: var(--accent); color: #fff; }
+  .demo-chip[aria-current="step"] .bar { background: var(--accent-soft); }
+
+  :where(.demo-chip, .demo-btn, .ver-badge):focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
+
+  /* Stage: a mock browser window. Size-driven layout via container query */
+  .demo-stage {
+    position: relative;
+    container-type: inline-size;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    background: #dfe1e5;
+    border: 1px solid #d3d6db;
+    overflow: hidden;
+    user-select: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .bw-top { display: flex; align-items: flex-end; gap: 12px; padding: 8px 12px 0; }
+  .bw-dots { display: inline-flex; gap: 6px; padding-bottom: 10px; }
+  .bw-dots i { width: 11px; height: 11px; border-radius: 50%; background: #c4c7cc; }
+  .bw-dots i:first-child { background: #f1786b; }
+  .bw-dots i:nth-child(2) { background: #f5c04f; }
+  .bw-dots i:nth-child(3) { background: #62c454; }
+  .bw-tab {
+    display: inline-flex; align-items: center; gap: 7px;
+    min-width: 0; max-width: 240px;
+    background: #fff;
+    border-radius: 9px 9px 0 0;
+    padding: 7px 14px 8px;
+    font-size: 12.5px; color: #3c4043;
+    white-space: nowrap; overflow: hidden;
+  }
+  .bw-tab span { overflow: hidden; text-overflow: ellipsis; }
+  .bw-tab svg { width: 13px; height: 13px; flex: none; color: #5f6368; }
+  .bw-bar { display: flex; align-items: center; gap: 8px; background: #fff; padding: 7px 10px; border-bottom: 1px solid #e3e5e8; }
+  .bw-ico { flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #5f6368; }
+  .bw-ico svg { width: 16px; height: 16px; }
+  .bw-url {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 7px;
+    background: #f1f3f4; border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12.5px; color: #3c4043;
+    white-space: nowrap; overflow: hidden;
+  }
+  .bw-url svg { width: 13px; height: 13px; flex: none; color: #5f6368; }
+  .bw-url span { overflow: hidden; text-overflow: ellipsis; }
+  .bw-ext { background: #e6f4e7; color: #4CAF50; }
+  .demo-stage[data-reloading="true"] #dReload svg { animation: demoSpin .7s linear infinite; }
+  @keyframes demoSpin { to { rotate: 360deg; } }
+
+  .bw-body { position: relative; height: 600px; background: #e9eaec; }
+
+  /* doc88 viewer (left) */
+  .dp { position: absolute; inset: 0; overflow: hidden; }
+  .dp-view { position: absolute; inset: 0 372px 0 0; overflow: hidden; transition: opacity .3s ease; }
+  .demo-stage[data-reloading="true"] .dp-view { opacity: .12; }
+  .dp-col {
+    --pg-w: 196px;
+    position: absolute; top: 0; left: 0; right: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    padding: 18px 0 130px;
+    transition: translate .5s cubic-bezier(.4, 0, .2, 1);
+  }
+  .pg {
+    position: relative;
+    flex: none;
+    width: var(--pg-w);
+    aspect-ratio: 1 / 1.414;
+    background: #fff;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(31,35,40,.18);
+    overflow: hidden;
+  }
+  .pg::before {
+    content: "";
     position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 82px; height: 58px;
-    background: rgba(234,90,45,.94);
-    border-radius: 16px;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 8px 26px rgba(0,0,0,.4);
-    transition: transform .2s ease, background .2s ease;
+    inset: 13% 13% 16%;
+    background:
+      linear-gradient(#cfd3d9, #cfd3d9) 0 0 / 62% 7px no-repeat,
+      repeating-linear-gradient(to bottom, transparent 0 16px, #e3e6ea 16px 19px, transparent 19px 26px);
   }
-  .video-play:hover .play-icon { transform: translate(-50%, -50%) scale(1.08); background: var(--accent); }
-  .play-icon svg { width: 30px; height: 30px; fill: #fff; margin-left: 3px; }
-  .video-caption { text-align: center; color: var(--muted); font-size: 14px; margin-top: 16px; }
+  .pg .pg-n { position: absolute; right: 8px; bottom: 5px; font-size: 10px; color: #9aa0a6; font-variant-numeric: tabular-nums; }
+  .pg .pg-scan { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, transparent 0 40%, rgba(33,150,243,.18) 50%, transparent 60%) 0 0 / 100% 300% no-repeat; }
+  .pg.is-cap { outline: 2px solid #2196F3; outline-offset: 2px; }
+  .pg.is-cap .pg-scan { opacity: 1; animation: demoScan var(--demo-step) linear infinite; }
+  @keyframes demoScan { from { background-position: 0 100%; } to { background-position: 0 0; } }
+  .dp-col.locked .pg.after { display: none; }
+
+  .dp-gate {
+    display: none;
+    flex: none;
+    width: min(270px, 92%);
+    background: #fff;
+    border: 1px solid #e3e5e8;
+    border-radius: 10px;
+    padding: 14px 16px 16px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(31,35,40,.12);
+  }
+  .dp-col.locked .dp-gate { display: block; }
+  .g-msg { margin: 0 0 10px; font-size: 12.5px; color: #5f6368; line-height: 1.5; }
+  .g-btn {
+    display: inline-block;
+    background: #1e88e5; color: #fff;
+    font-size: 13.5px; font-weight: 700;
+    padding: 8px 18px; border-radius: 6px;
+  }
+  .g-slider { display: none; position: relative; height: 34px; border-radius: 6px; background: #eef0f3; border: 1px solid #dfe2e6; container-type: inline-size; overflow: hidden; }
+  .g-fill { position: absolute; inset: 0; background: #d9f0da; transform-origin: left center; scale: 0 1; transition: scale .7s cubic-bezier(.4, 0, .2, 1); }
+  .g-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #80868b; padding-left: 30px; }
+  .g-ok { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: #2e7d32; }
+  .g-ok svg { width: 15px; height: 15px; }
+  .g-knob {
+    position: absolute; top: 0; left: 0; z-index: 1;
+    width: 40px; height: 100%;
+    background: #fff; border-radius: 5px;
+    box-shadow: 0 1px 4px rgba(31,35,40,.25);
+    display: flex; align-items: center; justify-content: center;
+    color: #5f6368;
+    transition: translate .7s cubic-bezier(.4, 0, .2, 1);
+  }
+  .g-knob svg { width: 16px; height: 16px; }
+  .dp-gate[data-state="slider"] .g-btn, .dp-gate[data-state="slid"] .g-btn { display: none; }
+  .dp-gate[data-state="slider"] .g-slider, .dp-gate[data-state="slid"] .g-slider { display: block; }
+  .dp-gate[data-state="slid"] .g-fill { scale: 1 1; }
+  .dp-gate[data-state="slid"] .g-knob { translate: calc(100cqw - 100%) 0; }
+  .dp-gate[data-state="slid"] .g-hint { opacity: 0; }
+  .dp-gate[data-state="slid"] .g-ok { display: flex; }
+
+  /* Local cache tray: shows what the extension has stored */
+  .dp-tray {
+    position: absolute; left: 16px; right: 388px; bottom: 14px;
+    background: rgba(255,255,255,.95);
+    border: 1px solid #dfe2e6;
+    border-radius: 10px;
+    padding: 9px 12px 11px;
+    box-shadow: 0 4px 14px rgba(31,35,40,.1);
+  }
+  .tray-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; color: #5f6368; margin-bottom: 7px; line-height: 1.4; }
+  .tray-head b { color: #2e7d32; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tray-head span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .tray-head svg { width: 13px; height: 13px; color: #4CAF50; }
+  .tray-cells { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; }
+  .tray-cells i { display: block; height: 14px; border-radius: 2px; background: #e8eaed; border: 1px solid #dadce0; transition: background-color .2s ease, border-color .2s ease; }
+  .tray-cells i.on { background: #4CAF50; border-color: #43a047; }
+
+  /* Download toast */
+  .dp-dl { position: absolute; top: 12px; left: 16px; right: 388px; z-index: 1; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .dl-item {
+    display: flex; align-items: center; gap: 9px;
+    max-width: 100%;
+    background: #fff;
+    border: 1px solid #dfe2e6;
+    border-radius: 10px;
+    padding: 8px 12px;
+    box-shadow: 0 6px 18px rgba(31,35,40,.14);
+    font-size: 12.5px; color: #3c4043; line-height: 1.4;
+  }
+  .dl-item svg { width: 26px; height: 26px; flex: none; }
+  .dl-item span { display: block; min-width: 0; }
+  .dl-item b { display: block; font-size: 12.5px; color: #1f2328; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dl-item small { color: #2e7d32; font-size: 11.5px; }
+
+  /* Pointer */
+  .demo-cursor {
+    position: absolute; top: 0; left: 0; z-index: 5;
+    width: 22px; height: 22px;
+    opacity: 0;
+    pointer-events: none;
+    transition: translate .7s cubic-bezier(.5, 0, .25, 1), opacity .3s ease;
+  }
+  .demo-cursor.on { opacity: 1; }
+  .demo-cursor svg { position: relative; z-index: 1; display: block; width: 22px; height: 22px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+  .demo-cursor .ring { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
+
+  /* ---- Extension popup replica (values mirror extension/popup/popup.css) ---- */
+  .demo-popup {
+    --bg-primary: #ffffff; --bg-secondary: #f5f5f5; --bg-tertiary: #e8e8e8;
+    --text-primary: #1a1a1a; --text-secondary: #666666; --text-tertiary: #999999;
+    --border-color: #e0e0e0;
+    --primary-color: #4CAF50; --secondary-color: #2196F3;
+    --warning-color: #ff9800; --success-color: #4CAF50;
+    --status-waiting: #ff9800; --status-ready: #4CAF50; --status-loading: #2196F3; --status-generating: #00897B;
+    --status-art-opacity: .3;
+    position: absolute; top: 0; right: 16px; z-index: 2;
+    width: 356px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid #d6d9dd;
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 14px 34px rgba(31,35,40,.22);
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", "PingFang TC", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  .pp-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); }
+  .pp-title { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 16px; font-weight: 600; white-space: nowrap; }
+  .pp-title svg { width: 20px; height: 20px; color: var(--primary-color); flex: none; }
+  .pp-ver { align-self: flex-end; font-size: 11px; font-weight: 400; color: var(--text-tertiary); }
+  .pp-actions { display: flex; gap: 4px; flex: none; }
+  .pp-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--bg-tertiary); color: var(--text-primary); display: flex; align-items: center; justify-content: center; }
+  .pp-icon svg { width: 16px; height: 16px; }
+  .pp-tabs { display: flex; background: var(--bg-secondary); border-bottom: 2px solid var(--border-color); }
+  .pp-tab { position: relative; flex: 1; padding: 12px; text-align: center; color: var(--text-secondary); font-size: 14px; font-weight: 600; transition: color .15s ease; }
+  .pp-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--primary-color); scale: 0 1; transition: scale .3s ease; }
+  .pp-tab.active { color: var(--primary-color); }
+  .pp-tab.active::after { scale: 1 1; }
+  .pp-notices { display: flex; flex-direction: column; gap: 8px; padding: 0 16px; }
+  .pp-notices:not(:empty) { padding-top: 12px; }
+  .pp-notice { display: flex; flex-direction: column; gap: 8px; padding: 8px 16px; border: 1px solid var(--warning-color); border-radius: 8px; background: var(--bg-secondary); font-size: 12px; line-height: 1.5; }
+  .pp-tabs-box { overflow: hidden; }
+  .pp-slider { display: flex; transition: translate .4s cubic-bezier(.4, 0, .2, 1); }
+  .pp-slider[data-active="export"] { translate: -100% 0; }
+  .pp-pane { min-width: 100%; padding: 16px; display: flex; flex-direction: column; gap: 14px; opacity: 0; transition: opacity .3s ease .1s; }
+  .pp-pane.active { opacity: 1; }
+  /* The box takes the active pane's height; the other pane only shows while sliding */
+  .pp-slider { align-items: flex-start; }
+  .pp-pane:not(.active) { height: 0; }
+
+  .pp-status {
+    --status-art-stroke: var(--status-waiting);
+    position: relative; isolation: isolate; overflow: hidden;
+    min-height: 64px; padding: 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .pp-status.status-ready { --status-art-stroke: var(--status-ready); }
+  .pp-status.status-loading { --status-art-stroke: var(--status-loading); }
+  .pp-status.status-generating { --status-art-stroke: var(--status-generating); }
+  .pp-status.status-waiting { border-color: var(--warning-color); background: rgba(255,152,0,.05); }
+  .pp-status .status-art {
+    position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+    fill: none; stroke: var(--status-art-stroke); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    opacity: var(--status-art-opacity);
+    transition: stroke .25s ease;
+  }
+  .pp-status .art { opacity: 0; transition: opacity .25s ease; }
+  .pp-status.status-waiting .art-waiting,
+  .pp-status.status-ready .art-ready,
+  .pp-status.status-loading .art-loading,
+  .pp-status.status-generating .art-generating { opacity: 1; }
+  .pp-status .art-flip-page { transform-box: view-box; transform-origin: 120px 36px; }
+  .pp-status .art-page-face { fill: var(--bg-secondary); }
+  .pp-status .art-trail { stroke-dasharray: 2 6; animation: demoArtTrail 1.6s linear infinite; }
+  .pp-status .art-write { stroke-dasharray: 1; stroke-dashoffset: 1; animation: demoArtWrite 2.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .3s); }
+  @keyframes demoArtTrail { to { stroke-dashoffset: -16; } }
+  @keyframes demoArtWrite { 0% { stroke-dashoffset: 1; } 40%, 75% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+  .pp-status-text { flex: 1; text-align: center; font-size: 14px; font-weight: 600; text-shadow: 0 0 3px var(--bg-secondary), 0 0 8px var(--bg-secondary); }
+  .pp-captcha { display: none; align-items: center; gap: 4px; color: var(--warning-color); font-size: 14px; font-weight: 600; padding-left: 16px; border-left: 1px solid var(--border-color); white-space: nowrap; }
+  .pp-captcha svg { width: 16px; height: 16px; animation: demoBounce 2s ease-in-out infinite; }
+  .pp-status.status-waiting .pp-captcha { display: flex; }
+  @keyframes demoBounce { 50% { translate: 0 3px; } }
+
+  .pp-info { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .pp-item { padding: 12px 14px; background: var(--bg-secondary); border-radius: 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .pp-label { font-size: 12px; color: var(--text-secondary); letter-spacing: .5px; white-space: nowrap; }
+  .pp-value { font-size: 24px; font-weight: 700; color: var(--primary-color); font-variant-numeric: tabular-nums; line-height: 1.4; white-space: nowrap; }
+  .pp-value .digit { display: inline-block; transform-origin: 50% 70%; }
+  .pp-value .cached-total { font-size: .6em; font-weight: 600; }
+  .pp-hint { margin: -4px 0 0; font-size: 12px; color: var(--text-tertiary); font-style: italic; line-height: 1.5; }
+
+  .pp-btn {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; line-height: 1.4;
+    transition: background-color .15s ease, opacity .15s ease, scale .15s ease;
+  }
+  .pp-btn.primary { background: var(--primary-color); color: #fff; }
+  .pp-btn.secondary { background: var(--secondary-color); color: #fff; }
+  .pp-btn.outline { border: 2px solid var(--primary-color); color: var(--primary-color); padding: 12px; }
+  .pp-btn.disabled { opacity: .5; }
+  .pp-btn.pressed { scale: .97; }
+  .pp-btn[hidden] { display: none; }
+  .pp-btn .prog-bg { position: absolute; inset: 0 auto 0 0; width: 100%; background: linear-gradient(90deg, rgba(255,255,255,.22), rgba(255,255,255,.34)); transform-origin: left center; scale: var(--f, 0) 1; transition: scale .3s ease; }
+  .pp-btn .prog-tx { position: absolute; right: 8px; bottom: 4px; font-size: 10px; font-weight: 400; line-height: 1; opacity: .9; }
+  .pp-btn span { position: relative; }
+  .pp-stack { display: flex; flex-direction: column; gap: 8px; }
+
+  .pp-cache {
+    --c: var(--text-tertiary);
+    display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 8px;
+    padding: 8px 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--c);
+    border-radius: 8px;
+    transition: border-color .25s ease;
+  }
+  .pp-cache[data-state="incomplete"] { --c: var(--warning-color); }
+  .pp-cache[data-state="complete"] { --c: var(--success-color); }
+  .pp-cache .lab { font-size: 12px; color: var(--text-secondary); }
+  .pp-cache .cnt { justify-self: end; font-size: 18px; font-weight: 700; color: var(--c); font-variant-numeric: tabular-nums; }
+  .pp-cache .track { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--bg-tertiary); overflow: hidden; }
+  .pp-cache .fill { display: block; height: 100%; background: var(--c); transform-origin: left center; scale: var(--f, 0) 1; transition: scale .25s ease, background-color .25s ease; }
+  .pp-cache .note { grid-column: 1 / -1; font-size: 12px; color: var(--c); }
+  .pp-range { display: flex; align-items: center; gap: 8px; }
+  .pp-input { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--bg-secondary); border: 1px solid transparent; border-radius: 8px; }
+  .pp-sep { font-size: 18px; font-weight: 600; color: var(--text-secondary); padding-top: 16px; }
+
+  /* Pause freezes looping CSS motion inside the stage */
+  .demo.is-paused .demo-stage * { animation-play-state: paused !important; }
+  /* Instant renders (jump / resize / print) skip transitions */
+  .demo.no-fx .demo-stage, .demo.no-fx .demo-stage * { transition: none !important; }
+
+  /* Caption + controls */
+  .demo-foot { display: flex; align-items: flex-start; gap: 18px; margin-top: 18px; }
+  .demo-caption { flex: 1; min-width: 0; margin: 0; min-height: 5.4em; font-size: 15.5px; color: var(--muted); }
+  .demo-caption b { display: block; color: var(--ink); font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+  .demo-ctrl { flex: none; display: flex; gap: 8px; }
+  .demo-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-width: 44px; height: 44px;
+    padding: 0 12px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    font: inherit; font-size: 14.5px; font-weight: 700;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease, background-color .15s ease, box-shadow .15s ease, scale .15s ease;
+  }
+  .demo-btn:hover { border-color: var(--accent); color: var(--accent-dark); box-shadow: var(--shadow-md); }
+  .demo-btn:active { scale: .96; }
+  .demo-btn svg { width: 18px; height: 18px; flex: none; }
+  .demo-btn.play { min-width: 96px; background: var(--accent); border-color: var(--accent); color: #fff; }
+  .demo-btn.play:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+  .demo-btn .ic-play { display: none; }
+  .demo.is-paused .demo-btn .ic-play { display: block; }
+  .demo.is-paused .demo-btn .ic-pause { display: none; }
+  .demo-print { display: none; }
+
+  /* Narrow stage: viewer on top, popup below at near-native size */
+  @container (max-width: 680px) {
+    .bw-tab { max-width: 58%; }
+    .bw-body { height: auto; min-height: 610px; padding-bottom: 10px; }
+    .dp { position: relative; inset: auto; height: 196px; }
+    .dp-view { inset: 0; }
+    .dp-col { --pg-w: 100px; gap: 10px; padding: 10px 0 70px; }
+    .dp-tray { left: 10px; right: 10px; bottom: 10px; padding: 7px 10px 9px; }
+    .tray-head { margin-bottom: 5px; }
+    .tray-cells { gap: 2px; }
+    .tray-cells i { height: 10px; }
+    .dp-dl { left: 10px; right: 10px; top: 10px; }
+    .demo-popup { position: relative; top: auto; right: auto; width: auto; margin: 0 10px; border-top: 1px solid #d6d9dd; border-radius: 10px; }
+    .pp-header { padding: 12px 14px; }
+    .pp-pane { padding: 14px; gap: 12px; }
+    .pp-item, .pp-input { padding: 10px 12px; }
+    .pp-value { font-size: 21px; }
+    .pp-hint, .pp-clear { display: none; }
+    .pp-icon { width: 28px; height: 28px; }
+    /* The popup sits in normal flow here, so the notice floats over it instead of pushing the page down */
+    .pp-notices { position: absolute; left: 10px; right: 10px; top: 58px; z-index: 3; padding: 0; }
+    .pp-notices:not(:empty) { padding-top: 0; }
+    .pp-notice { box-shadow: 0 8px 22px rgba(0, 0, 0, .16); }
+  }
+
+  /* Phones: caption and controls sit between the chips and the stage so they stay in view */
+  @media (max-width: 560px) {
+    .demo { display: flex; flex-direction: column; }
+    .demo-chips { order: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .demo-chip:last-child { grid-column: 1 / -1; }
+    .demo-foot { order: 2; flex-direction: column; gap: 10px; margin: 0 0 14px; }
+    .demo-stage { order: 3; }
+    .demo-print { order: 4; }
+    .demo-caption { min-height: 7em; font-size: 14.5px; }
+    .demo-caption b { font-size: 16px; }
+    .demo-ctrl { align-self: stretch; }
+    .demo-btn.play { flex: 1; }
+  }
 
   /* ---------- Overview chips ---------- */
   .overview { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 4px; }
@@ -318,6 +731,18 @@
   .tip .ic svg { width: 19px; height: 19px; fill: var(--accent-dark); }
   .tip h4 { margin: 2px 0 4px; font-size: 16px; font-weight: 700; }
   .tip p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .tip p b { color: var(--ink); }
+  :where(.tip, .release) code {
+    background: var(--accent-softer);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0 6px;
+    font-size: .92em;
+    color: var(--accent-dark);
+    white-space: nowrap;
+  }
+  .step-text .dl-note { margin: 10px 0 0; font-size: 13.5px; }
+  .step-text .dl-note a { font-weight: 700; }
 
   /* ---------- Footer ---------- */
   footer {
@@ -383,7 +808,17 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .reveal, .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-    * { transition: none !important; animation: none !important; }
+    /* The interactive demo keeps its motion (it has its own pause control) */
+    :where(*):not(.demo, .demo *) { transition: none !important; animation: none !important; }
+  }
+
+  @media print {
+    #progress, .demo-chips, .demo-foot, .demo-cursor { display: none !important; }
+    .js .reveal { opacity: 1 !important; transform: none !important; }
+    .demo-stage { box-shadow: none; break-inside: avoid; }
+    .demo-print { display: block; margin: 16px 0 0; padding-left: 1.3em; color: var(--muted); font-size: 13.5px; }
+    .demo-print li { margin: 4px 0; }
+    .demo-print b { color: var(--ink); }
   }
 </style>
 </head>
@@ -394,10 +829,16 @@
 <!-- ===================== HERO ===================== -->
 <header class="hero">
   <div class="hero-inner">
-    <span class="eyebrow">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
-      Chrome / Edge 適用
-    </span>
+    <div class="hero-badges">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+        Chrome / Edge 適用
+      </span>
+      <a class="ver-badge" href="#whatsnew" aria-label="目前版本 v1.2.0，2026-11-29 發佈，查看版本更新">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        v1.2.0 <span class="ver-date">· 2026-11-29</span>
+      </a>
+    </div>
     <h1><span class="hl">Doc88</span>全能下載助手</h1>
     <p class="lead">以「<b>開發人員模式</b>」載入解壓縮（未封裝）的擴充功能，只要 <code>5</code> 個步驟即可完成。本擴充功能專門用於下載 Doc88 網站的文件。</p>
     <div class="cta-row">
@@ -409,31 +850,237 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         查看安裝步驟
       </a>
-      <a href="#video" class="btn btn-ghost">
+      <a href="#demo" class="btn btn-ghost">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        觀看外掛示範
+        觀看互動示範
       </a>
     </div>
   </div>
 </header>
 
-<!-- ===================== VIDEO ===================== -->
-<section id="video">
+<!-- ===================== DEMO ===================== -->
+<section id="demo">
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker">Demo</div>
-      <h2>外掛功能示範</h2>
-      <p>先看看這個擴充功能實際運作的樣子，再依下方步驟動手安裝。</p>
+      <h2>互動示範：外掛怎麼運作</h2>
+      <p>五段動畫走一遍：解鎖、載入、續傳、輸出 PDF、缺頁提示。可以隨時暫停，或點段落直接跳過去。</p>
     </div>
-    <div class="video-embed reveal" data-id="N-D6u2FLUOo">
-      <button class="video-play" type="button" aria-label="播放外掛示範影片">
-        <img class="video-thumb" src="https://i.ytimg.com/vi/N-D6u2FLUOo/maxresdefault.jpg"
-             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/N-D6u2FLUOo/hqdefault.jpg';"
-             alt="外掛示範影片縮圖" loading="lazy" width="1280" height="720">
-        <span class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      </button>
+
+    <div class="demo reveal" id="demo-player">
+      <div class="demo-chips" role="group" aria-label="示範段落">
+        <button type="button" class="demo-chip" data-go="0" aria-current="step"><span class="n">1</span><span class="t">解鎖文件</span><span class="bar"><i></i></span></button>
+        <button type="button" class="demo-chip" data-go="1"><span class="n">2</span><span class="t">開始載入</span><span class="bar"><i></i></span></button>
+        <button type="button" class="demo-chip" data-go="2"><span class="n">3</span><span class="t">中斷也能續傳</span><span class="bar"><i></i></span></button>
+        <button type="button" class="demo-chip" data-go="3"><span class="n">4</span><span class="t">輸出 PDF</span><span class="bar"><i></i></span></button>
+        <button type="button" class="demo-chip" data-go="4"><span class="n">5</span><span class="t">缺頁提示</span><span class="bar"><i></i></span></button>
+      </div>
+
+      <div class="demo-stage" id="dStage" inert aria-hidden="true">
+        <div class="bw-top">
+          <span class="bw-dots"><i></i><i></i><i></i></span>
+          <span class="bw-tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>範例文件 - doc88</span>
+          </span>
+        </div>
+        <div class="bw-bar">
+          <span class="bw-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span>
+          <span class="bw-ico" id="dReload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+          <span class="bw-url">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>www.doc88.com/p-範例文件.html</span>
+          </span>
+          <span class="bw-ico bw-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        </div>
+
+        <div class="bw-body">
+          <div class="dp">
+            <div class="dp-view">
+              <div class="dp-col locked" id="dCol">
+                <div class="dp-gate" id="dGate" data-state="button">
+                  <p class="g-msg">還有 21 頁尚未顯示</p>
+                  <span class="g-btn" id="dGateBtn">继续免费阅读全文</span>
+                  <span class="g-slider" id="dTrack">
+                    <span class="g-fill"></span>
+                    <span class="g-hint">向右拖動滑塊完成驗證</span>
+                    <span class="g-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>驗證通過</span>
+                    <span class="g-knob" id="dKnob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="dp-dl" id="dDl"></div>
+            <div class="dp-tray">
+              <div class="tray-head">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>瀏覽器本機快取</span>
+                <b id="dTrayCount">0 / 24 頁</b>
+              </div>
+              <div class="tray-cells" id="dCells"></div>
+            </div>
+          </div>
+
+          <!-- Extension popup replica -->
+          <div class="demo-popup">
+            <div class="pp-header">
+              <span class="pp-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                Doc88 PDF 生成器
+                <span class="pp-ver">v1.2.0</span>
+              </span>
+              <span class="pp-actions">
+                <span class="pp-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 4v2l-2 2v4l3 3v2h-5v5l-1 1-1-1v-5H6v-2l3-3V8L7 6V4h10z"/></svg></span>
+                <span class="pp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+              </span>
+            </div>
+            <div class="pp-tabs">
+              <span class="pp-tab active" id="dTabLoad">載入工具</span>
+              <span class="pp-tab" id="dTabExport">輸出工具</span>
+            </div>
+            <div class="pp-notices" id="dNotices"></div>
+            <div class="pp-tabs-box">
+              <div class="pp-slider" id="dSlider" data-active="loading">
+                <div class="pp-pane active" id="dPaneLoad">
+                  <div class="pp-status status-waiting" id="dStatus">
+                    <svg class="status-art" viewBox="0 0 240 64" preserveAspectRatio="xMidYMid meet">
+                      <g class="art art-waiting">
+                        <path class="art-trail" d="M36 41H92M148 41H204"/>
+                        <path d="M110 28v-7a10 10 0 0 1 20 0v7"/>
+                        <rect x="103" y="28" width="34" height="26" rx="5"/>
+                        <circle cx="120" cy="39" r="3"/>
+                        <path d="M120 42v5"/>
+                      </g>
+                      <g class="art art-ready">
+                        <path d="M120 17c-11-6-27-6-41-2v37c14-4 30-4 41 2"/>
+                        <path d="M120 17c11-6 27-6 41-2v37c-14-4-30-4-41 2"/>
+                        <path d="M120 17v37"/>
+                        <path d="M88 27c8-2 15-2 22 0M88 35c8-2 15-2 22 0M88 43c8-2 15-2 22 0"/>
+                        <path d="M133 34l6 6 13-13"/>
+                      </g>
+                      <g class="art art-loading">
+                        <path d="M120 17c-11-6-27-6-41-2v37c14-4 30-4 41 2"/>
+                        <path d="M88 27c8-2 15-2 22 0M88 35c8-2 15-2 22 0M88 43c8-2 15-2 22 0"/>
+                        <path d="M120 17c11-6 27-6 41-2v37c-14-4-30-4-41 2"/>
+                        <path d="M130 27c7-2 14-2 22 0M130 35c7-2 14-2 22 0M130 43c7-2 14-2 22 0"/>
+                        <g class="art-flip-page" id="dFlip">
+                          <path class="art-page-face" d="M120 17c11-6 27-6 41-2v37c-14-4-30-4-41 2z"/>
+                          <path d="M130 27c7-2 14-2 22 0M130 35c7-2 14-2 22 0M130 43c7-2 14-2 22 0"/>
+                        </g>
+                        <path d="M120 17v37"/>
+                      </g>
+                      <g class="art art-generating">
+                        <path d="M104 8h24l12 12v30h-36z"/>
+                        <path d="M128 8v12h12"/>
+                        <path class="art-write" style="--i: 0" pathLength="1" d="M110 27h24"/>
+                        <path class="art-write" style="--i: 1" pathLength="1" d="M110 33h24"/>
+                        <path class="art-write" style="--i: 2" pathLength="1" d="M110 39h16"/>
+                        <path d="M86 44v12h68v-12"/>
+                        <path class="art-trail" d="M40 50H78M162 50H200"/>
+                      </g>
+                    </svg>
+                    <span class="pp-status-text" id="dStatusText">等待驗證碼解鎖...</span>
+                    <span class="pp-captcha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>跳轉</span>
+                  </div>
+                  <div class="pp-info">
+                    <div class="pp-item"><span class="pp-label">當前頁面</span><span class="pp-value" id="dCur">1</span></div>
+                    <div class="pp-item"><span class="pp-label">總頁數</span><span class="pp-value">24</span></div>
+                    <div class="pp-item"><span class="pp-label">已快取</span><span class="pp-value"><span class="cached-digits" id="dCached">0</span><span class="cached-total"> / 24</span></span></div>
+                  </div>
+                  <p class="pp-hint">載入前先調整到想要的縮放，解析度以當下視窗頁面大小為準</p>
+                  <div class="pp-stack">
+                    <span class="pp-btn primary disabled" id="dStart"><span>開始載入頁面</span></span>
+                    <span class="pp-btn secondary" id="dStop" hidden><span class="prog-bg"></span><span>停止載入</span><span class="prog-tx">0% (0/24)</span></span>
+                    <span class="pp-btn outline pp-clear"><span>清除此文件快取</span></span>
+                  </div>
+                </div>
+                <div class="pp-pane" id="dPaneExport">
+                  <div class="pp-cache" id="dCache" data-state="incomplete">
+                    <span class="lab">已快取</span>
+                    <span class="cnt" id="dCacheCnt">0 / 24</span>
+                    <span class="track"><span class="fill"></span></span>
+                    <span class="note" id="dCacheNote">尚未全部快取，現在輸出會缺頁</span>
+                  </div>
+                  <div class="pp-stack">
+                    <span class="pp-btn outline"><span>輸出到目前頁面</span></span>
+                    <span class="pp-btn primary" id="dRange"><span class="prog-bg"></span><span>輸出指定範圍</span><span class="prog-tx" hidden>0% (0/24)</span></span>
+                  </div>
+                  <div class="pp-range">
+                    <div class="pp-input"><span class="pp-label">起始頁</span><span class="pp-value">1</span></div>
+                    <span class="pp-sep">-</span>
+                    <div class="pp-input"><span class="pp-label">結束頁</span><span class="pp-value">24</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-cursor" id="dCursor">
+          <span class="ring"></span>
+          <svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#fff" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="demo-foot">
+        <p class="demo-caption" id="dCap" aria-live="polite"><b id="dCapTitle">1. 解鎖文件</b><span id="dCapText"></span></p>
+        <div class="demo-ctrl">
+          <button type="button" class="demo-btn" id="dPrev" aria-label="上一段">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="demo-btn play" id="dPlay">
+            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span id="dPlayText">暫停</span>
+          </button>
+          <button type="button" class="demo-btn" id="dNext" aria-label="下一段">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <ol class="demo-print" id="dPrint"></ol>
     </div>
-    <p class="video-caption">點擊上方畫面即可播放外掛示範（透過 youtube-nocookie 隱私強化模式載入）。</p>
+  </div>
+</section>
+
+<!-- ===================== WHAT'S NEW ===================== -->
+<section id="whatsnew">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">What's new</div>
+      <h2>版本更新</h2>
+      <p>已經裝過舊版？下載新版後照「注意事項」裡的升級方式更新即可。</p>
+    </div>
+    <div class="releases">
+      <article class="release is-latest reveal">
+        <div class="release-head">
+          <span class="release-ver">v1.2.0</span>
+          <span class="release-date">2026-11-29</span>
+          <span class="release-tag">目前版本</span>
+        </div>
+        <p class="release-sum">看得見進度的介面</p>
+        <ul>
+          <li><b>狀態卡改用線稿插圖</b>：等待解鎖是鎖頭、可以載入是打開的書；載入時每存好一頁，書就翻一頁。</li>
+          <li><b>「已快取」數字會跳動</b>：每多存一頁，變動的數字放大一下，一眼看出還在前進。</li>
+          <li><b>輸出前先看快取進度</b>：「輸出工具」頁新增「已快取 N / 總頁數」與進度條，還沒載完會用橘色提醒。</li>
+          <li>生成 PDF 有自己的狀態畫面；起始頁、結束頁改成大字卡片，好讀也好改。</li>
+        </ul>
+      </article>
+      <article class="release reveal">
+        <div class="release-head">
+          <span class="release-ver">v1.1.0</span>
+          <span class="release-date">2026-11-28</span>
+        </div>
+        <p class="release-sum">原畫質與斷點續傳</p>
+        <ul>
+          <li><b>原畫質輸出</b>：頁面不再壓縮成 JPEG，文字邊緣清楚（檔案會比舊版大）。</li>
+          <li><b>斷點續傳</b>：每頁都先存在瀏覽器裡（保留 7 天）。中途停止、重新整理或關掉分頁，再按「開始載入頁面」就從斷點接續。</li>
+          <li><b>缺頁提示</b>：範圍內有沒載到的頁，會列出缺少的頁碼；可選「仍要輸出已有頁面」，檔名會加上 <code>_partial</code>。</li>
+          <li>上千頁的文件也能順利輸出；直式、橫式混合的頁面各自保持正確尺寸。</li>
+          <li>新增「清除此文件快取」按鈕與儲存空間不足提示；移除品質選單，一律原畫質。</li>
+        </ul>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -502,8 +1149,9 @@
             <a class="dl-btn" href="images/extension.zip" download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               下載 extension.zip
-              <span class="dl-size">約 171 KB</span>
+              <span class="dl-size">v1.2.0 · 約 77 KB</span>
             </a>
+            <p class="dl-note">已經裝過舊版？請看下方注意事項的<a href="#tip-upgrade">「從舊版升級」</a>。</p>
           </div>
         </div>
         <figure class="step-figure">
@@ -564,6 +1212,13 @@
       <p>安裝前後有幾個重點要留意，避免擴充功能失效或安全風險。</p>
     </div>
     <div class="tips-grid">
+      <div class="tip reveal" id="tip-upgrade">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></div>
+        <div>
+          <h4>從舊版升級</h4>
+          <p>下載新版 extension.zip 並解壓縮，用新檔案<b>覆蓋原本 extension 資料夾裡的內容</b>（資料夾位置不要變），再到 <code>chrome://extensions</code>（Edge 為 <code>edge://extensions</code>）按這個擴充功能卡片上的<b>「重新載入」</b>圓形箭頭即可。也可以先按「移除」刪掉舊版，再照步驟 4 重新選取新的資料夾。</p>
+        </div>
+      </div>
       <div class="tip reveal">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></div>
         <div>
@@ -592,11 +1247,11 @@
 <!-- ===================== FOOTER ===================== -->
 <footer>
   <div class="wrap">
-    <p>本頁圖文為擴充功能安裝教學，影片為外掛實際操作示範，僅供學習參考。</p>
+    <p>本頁圖文為擴充功能安裝教學，互動示範為操作流程示意動畫（目前版本 v1.2.0），僅供學習參考。</p>
     <div class="foot-links">
-      <a href="https://youtu.be/N-D6u2FLUOo" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M23 12s0-3.9-.5-5.8a3 3 0 0 0-2.1-2.1C18.5 3.6 12 3.6 12 3.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 6.2C1 8.1 1 12 1 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12zM9.8 15.5v-7l6 3.5z"/></svg>
-        觀看外掛示範影片
+      <a href="#demo">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        觀看互動示範
       </a>
       <a href="#top">
         <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
@@ -625,22 +1280,380 @@
   window.addEventListener('resize', updateProgress);
   updateProgress();
 
-  // YouTube facade: load iframe only on click
-  document.querySelectorAll('.video-embed').forEach(function (el) {
-    var btn = el.querySelector('.video-play');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var id = el.getAttribute('data-id');
-      var iframe = document.createElement('iframe');
-      iframe.className = 'video-iframe';
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-      iframe.title = '外掛示範影片';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.setAttribute('allowfullscreen', '');
+  // Interactive demo: a state timeline rendered onto a mock browser + popup
+  (function () {
+    var root = document.getElementById('demo-player');
+    if (!root) return;
+    var TOTAL = 24, STEP = 380;
+    function $(id) { return document.getElementById(id); }
+    var stage = $('dStage'), col = $('dCol'), gate = $('dGate'), cells = $('dCells');
+    var cursor = $('dCursor'), ring = cursor.querySelector('.ring');
+
+    // Build the 24 document pages around the unlock gate, and the cache cells
+    var pages = [];
+    for (var i = 1; i <= TOTAL; i++) {
+      var pg = document.createElement('div');
+      pg.className = 'pg' + (i > 3 ? ' after' : '');
+      pg.innerHTML = '<span class="pg-scan"></span><span class="pg-n">' + i + '</span>';
+      col.insertBefore(pg, i <= 3 ? gate : null);
+      pages.push(pg);
+      cells.appendChild(document.createElement('i'));
+    }
+    var cellEls = cells.children;
+
+    var BASE = {
+      gate: 'button', status: 'waiting', text: '等待驗證碼解鎖...', running: false,
+      current: 1, cached: 0, tab: 'loading', exp: null, notice: false,
+      downloads: [], scroll: 'gate', reloading: false, cursor: null, cap: null
+    };
+
+    function run(from, to, t0, extra) {
+      var out = [];
+      for (var n = from; n <= to; n++) {
+        var p = { current: n, cached: n, scroll: n, text: '載入第 ' + n + '/' + TOTAL + ' 頁' };
+        out.push([t0 + (n - from) * STEP, p]);
+      }
+      return out;
+    }
+    function exportRun(t0) {
+      var out = [];
+      for (var k = 0; k <= 12; k++) out.push([t0 + k * 90, { exp: k * 2 }]);
+      return out;
+    }
+
+    var SCENES = [
+      {
+        title: '解鎖文件',
+        text: '打開 doc88 的文件頁，先按「继续免费阅读全文」，再把滑塊拖到底通過驗證。全部頁面都出現後，狀態卡會從鎖頭變成打開的書，「開始載入頁面」也能按了。',
+        dur: 7600,
+        steps: [
+          [500, { cursor: 'gateBtn' }],
+          [1300, { tap: true }],
+          [1600, { gate: 'slider' }],
+          [2100, { cursor: 'knob' }],
+          [2800, { tap: true }],
+          [2900, { gate: 'slid', cursor: 'knobEnd' }],
+          [4000, { gate: 'open', scroll: 2 }],
+          [4500, { status: 'ready', text: '解鎖完成，可以開始載入', cursor: 'start' }]
+        ]
+      },
+      {
+        title: '開始載入',
+        text: '先把縮放調好（解析度跟著視窗裡的頁面大小），再按「開始載入頁面」。外掛一頁一頁原畫質存進瀏覽器的本機快取：「已快取」數字跳一下、狀態卡的書翻一頁。',
+        dur: 7900,
+        steps: [
+          [300, { cursor: 'start' }],
+          [1000, { tap: true, status: 'loading', running: true }]
+        ].concat(run(1, 14, 1300))
+      },
+      {
+        title: '中斷也能續傳',
+        text: '中途停止、重新整理或關掉分頁都沒關係，存好的頁面還在。回到文件頁、解鎖後再按一次「開始載入頁面」，前 14 頁直接略過，從第 15 頁接續。',
+        dur: 12000,
+        steps: [
+          [300, { cursor: 'stop' }],
+          [1000, { tap: true, running: false, status: 'ready', text: '解鎖完成，可以開始載入' }],
+          [1700, { cursor: 'reload' }],
+          [2300, { tap: true, reloading: true }],
+          [3300, { reloading: false, gate: 'button', status: 'waiting', text: '等待驗證碼解鎖...', scroll: 'gate', current: 1 }],
+          [4000, { cursor: 'gateBtn' }],
+          [4700, { tap: true, gate: 'open', scroll: 2 }],
+          [5100, { status: 'ready', text: '解鎖完成，可以開始載入' }],
+          [5300, { cursor: 'start' }],
+          [6000, { tap: true, skip: true, status: 'loading', running: true, scroll: 14, current: 14, text: '已快取 14 頁，從第 15 頁接續' }]
+        ].concat(run(15, 24, 6900), [
+          [10500, { running: false, status: 'ready', text: '完成' }]
+        ])
+      },
+      {
+        title: '輸出 PDF',
+        text: '切到「輸出工具」，確認「已快取 24 / 24」後按「輸出指定範圍」（或「輸出到目前頁面」）。PDF 直接從快取組成，很快就下載好。',
+        dur: 6400,
+        steps: [
+          [300, { cursor: 'tabExport' }],
+          [900, { tap: true, tab: 'export' }],
+          [1700, { cursor: 'range' }],
+          [2300, { tap: true, status: 'generating', text: '生成 PDF 中...' }]
+        ].concat(exportRun(2400), [
+          [3700, { exp: null, status: 'ready', text: '完成', downloads: ['範例文件_p1-24.pdf'] }]
+        ])
+      },
+      {
+        title: '缺頁提示',
+        text: '另一種情況：只載到第 20 頁就要輸出。外掛會先列出缺少的頁碼，不會悄悄少頁；按「仍要輸出已有頁面」照樣輸出，檔名會加上 _partial 方便辨認。',
+        dur: 7600,
+        // Separate case, not a continuation of scene 4: start from 20 cached pages
+        init: { cached: 20, current: 20, scroll: 20, tab: 'export', status: 'ready', text: '解鎖完成，可以開始載入', downloads: [], exp: null, notice: false, cursor: null },
+        steps: [
+          [600, { cursor: 'range' }],
+          [1300, { tap: true, notice: true }],
+          [2400, { cursor: 'partial' }],
+          [3100, { tap: true, notice: false, status: 'generating', text: '生成 PDF 中...' }]
+        ].concat(exportRun(3200), [
+          [4500, { exp: null, status: 'ready', text: '完成', downloads: ['範例文件_p1-24_partial.pdf'] }]
+        ])
+      }
+    ];
+
+    var TRANSIENT = { tap: 1, skip: 1 };
+    function merge(state, patch) {
+      var s = {};
+      for (var k in state) s[k] = state[k];
+      for (var j in patch) if (!TRANSIENT[j]) s[j] = patch[j];
+      return s;
+    }
+    function initOf(idx) {
+      var s = merge(BASE, {});
+      for (var a = 0; a <= idx; a++) {
+        if (SCENES[a].init) s = merge(s, SCENES[a].init);
+        if (a < idx) SCENES[a].steps.forEach(function (st) { s = merge(s, st[1]); });
+      }
+      s.cap = null;
+      return s;
+    }
+
+    // ---------- rendering ----------
+    var shown = null;
+    function targetEl(key) {
+      return {
+        gateBtn: $('dGateBtn'), knob: $('dKnob'), knobEnd: $('dKnob'), start: $('dStart'), stop: $('dStop'),
+        reload: $('dReload'), tabExport: $('dTabExport'), range: $('dRange'),
+        partial: document.querySelector('#dNotices .pp-btn')
+      }[key];
+    }
+    function pointAt(key) {
+      var el = targetEl(key);
+      if (!el) return null;
+      var r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      if (!r.width) return null; // target just got hidden: the pointer stays where it is
+      var x = r.left - sr.left + r.width / 2, y = r.top - sr.top + r.height * 0.6;
+      if (key === 'knobEnd') {
+        var tr = $('dTrack').getBoundingClientRect();
+        x = tr.right - sr.left - r.width / 2;
+      }
+      return [x, y];
+    }
+    function setDigits(el, value, animate, dur) {
+      var str = String(value), old = el.textContent;
       el.innerHTML = '';
-      el.appendChild(iframe);
+      var changed = [];
+      for (var d = 0; d < str.length; d++) {
+        var sp = document.createElement('span');
+        sp.className = 'digit';
+        sp.textContent = str[d];
+        el.appendChild(sp);
+        if (old.length !== str.length || old[d] !== str[d]) changed.push(sp);
+      }
+      if (animate) changed.forEach(function (sp) {
+        sp.animate([{ scale: 1 }, { scale: 1.75, offset: 0.35 }, { scale: 1 }], { duration: dur, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
+      });
+    }
+    function scrollCol(s) {
+      var view = col.parentNode;
+      var el = s.scroll === 'gate' ? gate : pages[Math.max(0, Math.min(TOTAL, s.scroll) - 1)];
+      var top = el.offsetTop, h = el.offsetHeight;
+      var tray = stage.querySelector('.dp-tray');
+      var free = view.clientHeight - (tray ? tray.offsetHeight + 24 : 0);
+      var y = free / 2 - (top + h / 2);
+      var min = view.clientHeight - col.offsetHeight;
+      y = Math.max(Math.min(0, min), Math.min(0, y));
+      col.style.translate = '0 ' + Math.round(y) + 'px';
+    }
+    function pdfIcon() {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><text x="12" y="18" text-anchor="middle" font-size="6" font-weight="700" fill="#e53935" stroke="none" font-family="Arial, sans-serif">PDF</text></svg>';
+    }
+
+    function render(s, fx, tapped, skipped) {
+      var prev = shown || {};
+      if (!fx) root.classList.add('no-fx');
+
+      stage.dataset.reloading = s.reloading ? 'true' : 'false';
+      col.classList.toggle('locked', s.gate !== 'open');
+      gate.dataset.state = s.gate;
+
+      // popup: status card and counters
+      $('dStatus').className = 'pp-status status-' + s.status;
+      $('dStatusText').textContent = s.text;
+      $('dCur').textContent = s.current;
+      $('dStart').classList.toggle('disabled', s.status === 'waiting');
+      $('dStart').hidden = s.running;
+      $('dStop').hidden = !s.running;
+      $('dStop').querySelector('.prog-bg').style.setProperty('--f', s.cached / TOTAL);
+      $('dStop').querySelector('.prog-tx').textContent = Math.round(s.cached / TOTAL * 100) + '% (' + s.cached + '/' + TOTAL + ')';
+
+      var grew = fx && s.cached === (prev.cached || 0) + 1 && s.running;
+      setDigits($('dCached'), s.cached, grew, STEP * 0.8);
+      if (grew) {
+        $('dFlip').animate([
+          { transform: 'scaleX(1)' },
+          { transform: 'scaleX(0.02) skewY(-6deg)', offset: 0.5 },
+          { transform: 'scaleX(-1)' }
+        ], { duration: STEP * 0.8, easing: 'cubic-bezier(0.45, 0.05, 0.35, 1)' });
+      }
+
+      // cache tray + page being captured
+      $('dTrayCount').textContent = s.cached + ' / ' + TOTAL + ' 頁';
+      for (var c = 0; c < TOTAL; c++) cellEls[c].classList.toggle('on', c < s.cached);
+      if (fx && skipped) {
+        for (var q = 0; q < s.cached; q++) cellEls[q].animate([{ scale: '1 1' }, { scale: '1 1.6', offset: 0.4 }, { scale: '1 1' }], { duration: 420, delay: q * 22 });
+      }
+      pages.forEach(function (pg, idx) { pg.classList.toggle('is-cap', s.running && s.status === 'loading' && idx + 1 === s.current); });
+
+      // tabs
+      $('dSlider').dataset.active = s.tab;
+      $('dTabLoad').classList.toggle('active', s.tab === 'loading');
+      $('dTabExport').classList.toggle('active', s.tab === 'export');
+      $('dPaneLoad').classList.toggle('active', s.tab === 'loading');
+      $('dPaneExport').classList.toggle('active', s.tab === 'export');
+
+      // export tab
+      var full = s.cached >= TOTAL;
+      $('dCache').dataset.state = full ? 'complete' : 'incomplete';
+      $('dCacheCnt').textContent = s.cached + ' / ' + TOTAL;
+      $('dCache').querySelector('.fill').style.setProperty('--f', s.cached / TOTAL);
+      $('dCacheNote').textContent = full ? '全部頁面已快取' : '尚未全部快取，現在輸出會缺頁';
+      var rb = $('dRange'), done = s.exp == null ? 0 : s.exp;
+      var expTotal = full ? TOTAL : s.cached;
+      rb.querySelector('.prog-bg').style.setProperty('--f', s.exp == null ? 0 : done / TOTAL);
+      rb.querySelector('.prog-tx').hidden = s.exp == null;
+      rb.querySelector('.prog-tx').textContent = Math.round(done / TOTAL * 100) + '% (' + Math.min(done, expTotal) + '/' + expTotal + ')';
+
+      if (s.notice !== prev.notice) {
+        $('dNotices').innerHTML = s.notice
+          ? '<div class="pp-notice"><span>缺少第 21-24 頁，尚未擷取</span><span class="pp-btn outline"><span>仍要輸出已有頁面</span></span></div>'
+          : '';
+        if (s.notice && fx) $('dNotices').firstChild.animate([{ opacity: 0, translate: '0 -6px' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: 'ease-out' });
+      }
+
+      // downloads
+      var dl = $('dDl');
+      if ((prev.downloads || []).join('|') !== s.downloads.join('|') || !fx) {
+        dl.innerHTML = s.downloads.map(function (name) {
+          return '<div class="dl-item">' + pdfIcon() + '<span><b>' + name + '</b><small>下載完成</small></span></div>';
+        }).join('');
+        if (fx && s.downloads.length > (prev.downloads || []).length && dl.lastChild) {
+          dl.lastChild.animate([{ opacity: 0, translate: '0 -10px', scale: 0.96 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.8,.3,1)' });
+        }
+      }
+
+      scrollCol(s);
+
+      // pointer
+      var pt = s.cursor && pointAt(s.cursor);
+      cursor.classList.toggle('on', !!s.cursor && fx);
+      if (pt) cursor.style.translate = Math.round(pt[0]) + 'px ' + Math.round(pt[1]) + 'px';
+      if (fx && tapped) {
+        ring.animate([{ opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.6 }], { duration: 480, easing: 'ease-out' });
+        var t = targetEl(s.cursor);
+        if (t) t.animate([{ scale: 1 }, { scale: 0.96 }, { scale: 1 }], { duration: 220 });
+      }
+
+      // caption (only touch the live region when the words change)
+      var title = (idx0 + 1) + '. ' + SCENES[idx0].title;
+      var text = s.cap || SCENES[idx0].text;
+      if ($('dCapTitle').textContent !== title) $('dCapTitle').textContent = title;
+      if ($('dCapText').textContent !== text) $('dCapText').textContent = text;
+
+      if (!fx) { void stage.offsetWidth; root.classList.remove('no-fx'); }
+      shown = s;
+    }
+
+    // ---------- clock ----------
+    var idx0 = 0, t = 0, ptr = 0, state = initOf(0);
+    var playing = true, inView = false, last = 0;
+    var chips = root.querySelectorAll('.demo-chip');
+
+    function setChips() {
+      chips.forEach(function (ch, k) {
+        if (k === idx0) ch.setAttribute('aria-current', 'step'); else ch.removeAttribute('aria-current');
+        var p = k < idx0 ? 1 : k > idx0 ? 0 : Math.min(1, t / SCENES[idx0].dur);
+        ch.style.setProperty('--p', p.toFixed(3));
+      });
+    }
+    function goTo(k, finalState) {
+      idx0 = (k + SCENES.length) % SCENES.length;
+      state = initOf(idx0);
+      t = 0; ptr = 0;
+      if (finalState) {
+        SCENES[idx0].steps.forEach(function (st) { state = merge(state, st[1]); });
+        ptr = SCENES[idx0].steps.length;
+        t = SCENES[idx0].dur;
+      }
+      render(state, false);
+      setChips();
+    }
+    function tick(now) {
+      var dt = Math.min(100, now - (last || now));
+      last = now;
+      if (playing && inView) {
+        t += dt;
+        var steps = SCENES[idx0].steps;
+        while (ptr < steps.length && steps[ptr][0] <= t) {
+          var patch = steps[ptr][1];
+          state = merge(state, patch);
+          render(state, true, patch.tap, patch.skip);
+          ptr++;
+        }
+        if (t >= SCENES[idx0].dur) goTo(idx0 + 1);
+        setChips();
+      }
+      requestAnimationFrame(tick);
+    }
+    function setPlaying(on) {
+      playing = on;
+      root.classList.toggle('is-paused', !on);
+      $('dPlayText').textContent = on ? '暫停' : '播放';
+      if (on && ptr >= SCENES[idx0].steps.length && t >= SCENES[idx0].dur) goTo(idx0);
+    }
+
+    $('dPlay').addEventListener('click', function () { setPlaying(!playing); });
+    $('dPrev').addEventListener('click', function () { goTo(idx0 - 1, !playing); });
+    $('dNext').addEventListener('click', function () { goTo(idx0 + 1, !playing); });
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () { goTo(parseInt(ch.dataset.go, 10), !playing); });
     });
-  });
+
+    // Print list: every scene's caption, so paper shows the whole story
+    $('dPrint').innerHTML = SCENES.map(function (sc) {
+      var extra = sc.steps.filter(function (st) { return st[1].cap; }).map(function (st) { return st[1].cap; }).join('');
+      return '<li><b>' + sc.title + '</b>：' + sc.text + extra + '</li>';
+    }).join('');
+
+    // Start playing once the demo is on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0.25 }).observe(root);
+    } else {
+      inView = true;
+    }
+
+    // Print shows the final frame of the last scene, controls hidden by CSS
+    var saved = null;
+    function beforePrint() {
+      if (saved) return;
+      saved = { idx: idx0, playing: playing };
+      playing = false;
+      goTo(SCENES.length - 1, true);
+    }
+    function afterPrint() {
+      if (!saved) return;
+      var s0 = saved; saved = null;
+      goTo(s0.idx, !s0.playing);
+      setPlaying(s0.playing);
+    }
+    var mqPrint = window.matchMedia('print');
+    mqPrint.addEventListener('change', function (e) { if (e.matches) beforePrint(); else afterPrint(); });
+    window.addEventListener('beforeprint', beforePrint);
+    window.addEventListener('afterprint', afterPrint);
+
+    // Re-measure positions when the stage changes size
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () { render(state, false); }).observe(stage);
+    }
+
+    goTo(0);
+    if (mqPrint.matches) beforePrint();
+    requestAnimationFrame(tick);
+  })();
 
   // Lightbox for step images
   var lb = document.getElementById('lightbox');

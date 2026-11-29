@@ -39,8 +39,8 @@
 ## [無人機資安全景](https://lance1102.github.io/the-lab/UAV-Cyber_Dashboard.html)
 > 無人機資安 · 標準 × 測試 × 建置模式
 
-## [Doc88 全能下載助手](https://lance1102.github.io/the-lab/doc88_crewler/index.html)
-> 以「開發人員模式」載入解壓縮（未封裝）的擴充功能，只要 5 個步驟即可完成。本擴充功能專門用於下載 Doc88 網站的文件。
+## [Doc88 全能下載助手 v1.2.0](https://lance1102.github.io/the-lab/doc88_crewler/index.html)
+> v1.2.0（2026-11-29）｜無損擷取、千頁文件逐頁快取與斷點續傳、缺頁提示。以「開發人員模式」載入解壓縮（未封裝）的擴充功能，只要 5 個步驟即可完成。本擴充功能專門用於下載 Doc88 網站的文件。
 
 ## [CNS/IEC60335-1_第10節_額定值與量測值容許差判定器](https://lance1102.github.io/the-lab/IEC60335-1_第10節_額定值與量測值容許差判定器.html)
 > 你標的功率，和量到的功率，可以差多少才算合格？ 透過互動式工具了解標準怎麼規定
