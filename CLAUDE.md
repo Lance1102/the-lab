@@ -26,7 +26,7 @@
    - `README.md`：展示用，分類段落裡加一個 `###` 項目（標題連結、標籤／版本、說明）。
    - `README.html`：同分類加一張卡片（主題底圖、標籤、說明）。
    - `INDEX.md`：表格加一列（分類、標題、路徑、類型、版本／日期）。
-4. `CHANGELOG.md` 加一筆。
+4. `CHANGELOG.md` 加一筆，推送後建同名的 GitHub Release（tag `vYYYY.MM.DD`，說明取該筆內容；見 CHANGELOG 開頭）。
 
 ## 搬移或改名既有頁面時
 
