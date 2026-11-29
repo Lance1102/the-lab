@@ -38,7 +38,7 @@
 | AI 協作與學習 | [AI 協作除錯流程圖](ai-and-learning/AI%20%E5%8D%94%E4%BD%9C%E9%99%A4%E9%8C%AF%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B_V1.html) | `ai-and-learning/AI 協作除錯工作流程_V1.html` | 流程圖 | V1 |
 | AI 協作與學習 | ↳ [橫向版](ai-and-learning/AI%20%E5%8D%94%E4%BD%9C%E9%99%A4%E9%8C%AF%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B_V1_%E6%A9%AB.html) | `ai-and-learning/AI 協作除錯工作流程_V1_橫.html` | 延伸頁 | — |
 | AI 協作與學習 | [CEH 與 ISO 27001 可考證訓練課程時間表](ai-and-learning/2026-07-24_1028_CEH-ISO27001-%E5%8F%AF%E8%80%83%E8%AD%89%E7%89%88-%E5%8F%B0%E7%81%A3%E8%A8%93%E7%B7%B4%E8%AA%B2%E7%A8%8B%E6%99%82%E9%96%93%E8%A1%A8.html) | `ai-and-learning/2026-07-24_1028_CEH-ISO27001-可考證版-台灣訓練課程時間表.html` | 課程整理 | 2026-07-24 |
-| 工具 | [Doc88 全能下載助手](tools/doc88_crewler/index.html) | `tools/doc88_crewler/index.html` | 瀏覽器擴充 | v1.2.0 / 2026-11-29 |
+| 工具 | [Doc88 全能下載助手](tools/doc88_crewler/index.html) | `tools/doc88_crewler/index.html` | 瀏覽器擴充 | v1.3.0 / 2026-11-29 |
 | 工具 | [OrbitFlow 隱私權政策（Privacy Policy）](policies/PRIVACY_POLICY.html) | `policies/PRIVACY_POLICY.html` | HTML | — |
 
 ## 附屬資源資料夾

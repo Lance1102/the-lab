@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>document.documentElement.classList.add('js');</script>
-<title>Doc88全能下載助手 v1.2.0</title>
-<meta name="description" content="Doc88全能下載助手 v1.2.0：在 Chrome / Edge 以「開發人員模式」載入解壓縮（未封裝）的瀏覽器擴充功能，包含互動操作示範、版本更新與五個圖文安裝步驟。">
+<title>Doc88全能下載助手 v1.3.0</title>
+<meta name="description" content="Doc88全能下載助手 v1.3.0：在 Chrome / Edge 以「開發人員模式」載入解壓縮（未封裝）的瀏覽器擴充功能，包含互動操作示範、版本更新與五個圖文安裝步驟。">
 
 <!-- Open Graph / 分享預覽 -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Doc88全能下載助手 v1.2.0">
+<meta property="og:title" content="Doc88全能下載助手 v1.3.0">
 <meta property="og:description" content="在 Chrome / Edge 以開發人員模式手動安裝擴充功能的完整圖文步驟，附互動操作示範與版本更新說明。">
 <meta property="og:image" content="https://lance1102.github.io/the-lab/tools/doc88_crewler/images/05.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -1092,6 +1092,22 @@
     .sa, .sa * { animation: none !important; }
     .step-figure { break-inside: avoid; }
   }
+
+  /* Popup replica: v1.3.0 header (brand mark, name over version, help icon) and button row */
+  .pp-title { gap: 10px; }
+  .pp-mark {
+    flex: none; width: 32px; height: 32px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color), #2e7d32); color: #fff;
+  }
+  .pp-title .pp-mark svg { width: 20px; height: 20px; color: #fff; }
+  .pp-name { display: flex; flex-direction: column; line-height: 1.25; }
+  .pp-name .pp-ver { align-self: flex-start; }
+  .pp-stack.pp-load { display: grid; grid-template-columns: 1fr 1fr; }
+  @container (max-width: 680px) {
+    .pp-mark { width: 28px; height: 28px; }
+    .pp-stack.pp-load { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -1106,9 +1122,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
         Chrome / Edge 適用
       </span>
-      <a class="ver-badge" href="#whatsnew" aria-label="目前版本 v1.2.0，2026-11-29 發佈，查看版本更新">
+      <a class="ver-badge" href="#whatsnew" aria-label="目前版本 v1.3.0，2026-11-29 發佈，查看版本更新">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-        v1.2.0 <span class="ver-date">· 2026-11-29</span>
+        v1.3.0 <span class="ver-date">· 2026-11-29</span>
       </a>
     </div>
     <h1><span class="hl">Doc88</span>全能下載助手</h1>
@@ -1196,11 +1212,11 @@
           <div class="demo-popup">
             <div class="pp-header">
               <span class="pp-title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                Doc88 PDF 生成器
-                <span class="pp-ver">v1.2.0</span>
+                <span class="pp-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span>
+                <span class="pp-name">Doc88 PDF 生成器<span class="pp-ver">v1.3.0</span></span>
               </span>
               <span class="pp-actions">
+                <span class="pp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.2v.3"/></svg></span>
                 <span class="pp-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 4v2l-2 2v4l3 3v2h-5v5l-1 1-1-1v-5H6v-2l3-3V8L7 6V4h10z"/></svg></span>
                 <span class="pp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
               </span>
@@ -1259,7 +1275,7 @@
                     <div class="pp-item"><span class="pp-label">已快取</span><span class="pp-value"><span class="cached-digits" id="dCached">0</span><span class="cached-total"> / 24</span></span></div>
                   </div>
                   <p class="pp-hint">載入前先調整到想要的縮放，解析度以當下視窗頁面大小為準</p>
-                  <div class="pp-stack">
+                  <div class="pp-stack pp-load">
                     <span class="pp-btn primary disabled" id="dStart"><span>開始載入頁面</span></span>
                     <span class="pp-btn secondary" id="dStop" hidden><span class="prog-bg"></span><span>停止載入</span><span class="prog-tx">0% (0/24)</span></span>
                     <span class="pp-btn outline pp-clear"><span>清除此文件快取</span></span>
@@ -1326,9 +1342,22 @@
     <div class="releases">
       <article class="release is-latest reveal">
         <div class="release-head">
-          <span class="release-ver">v1.2.0</span>
+          <span class="release-ver">v1.3.0</span>
           <span class="release-date">2026-11-29</span>
           <span class="release-tag">目前版本</span>
+        </div>
+        <p class="release-sum">缺頁自動補、介面不用捲</p>
+        <ul>
+          <li><b>缺頁即時標記</b>：載入時沒抓到的頁，會在「已快取」下方列成頁碼卡片（只有缺頁時才出現）。</li>
+          <li><b>跑完自動重試</b>：整輪結束後依序重試缺頁，最多兩輪、有時間上限；補回的頁碼變綠後消失，全部補齊卡片就收起來。</li>
+          <li><b>點頁碼跳過去</b>：還補不到的頁，點頁碼直接捲到那一頁看狀況，再按「全部重試」。</li>
+          <li><b>標題列說明圖標</b>：點「?」就開啟這段互動示範（內建在擴充裡，離線也能看）；工具介面改成不用捲動。</li>
+        </ul>
+      </article>
+      <article class="release reveal">
+        <div class="release-head">
+          <span class="release-ver">v1.2.0</span>
+          <span class="release-date">2026-11-29</span>
         </div>
         <p class="release-sum">看得見進度的介面</p>
         <ul>
@@ -1485,7 +1514,7 @@
             <a class="dl-btn" href="images/extension.zip" download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>下載 extension.zip</span>
-              <span class="dl-size">v1.2.0 · 約 77 KB</span>
+              <span class="dl-size">v1.3.0 · 約 98 KB</span>
             </a>
             <p class="dl-note">已經裝過舊版？請看下方注意事項的<a href="#tip-upgrade">「從舊版升級」</a>。</p>
           </div>
@@ -1558,7 +1587,7 @@
               <div class="bw-top"><span class="bw-dots"><i></i><i></i><i></i></span><span class="bw-tab"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span>擴充功能</span></span></div>
               <div class="bw-bar"><span class="bw-ico opt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><span class="bw-ico opt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-reload"/></svg></span><span class="bw-url"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span>chrome://extensions</span></span><span class="sa-pinned pop-b"><span class="sa-xi doc"><svg class="ic" viewBox="0 0 24 24"><use href="#i-doc"/></svg></span></span><span class="bw-ico sa-puz press-a"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span class="sa-cur a"><span class="ring"></span><svg viewBox="0 0 24 24"><use href="#i-cur"/></svg></span></span><span class="bw-ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"/></svg></span></div>
               <div class="sa-body">
-                <div class="sa-card"><span class="sa-xi doc"><svg class="ic" viewBox="0 0 24 24"><use href="#i-doc"/></svg></span><div><div class="nm">Doc88 PDF 生成器<small>1.2.0</small></div><div class="ds"><i class="sa-ghost" style="width:85%"></i><i class="sa-ghost" style="width:58%"></i></div></div><span class="sa-tgl sm"><i></i></span><div class="acts"><span class="sa-btn">詳細資料</span><span class="sa-btn">移除</span><span class="sa-btn">重新載入</span></div></div>
+                <div class="sa-card"><span class="sa-xi doc"><svg class="ic" viewBox="0 0 24 24"><use href="#i-doc"/></svg></span><div><div class="nm">Doc88 PDF 生成器<small>1.3.0</small></div><div class="ds"><i class="sa-ghost" style="width:85%"></i><i class="sa-ghost" style="width:58%"></i></div></div><span class="sa-tgl sm"><i></i></span><div class="acts"><span class="sa-btn">詳細資料</span><span class="sa-btn">移除</span><span class="sa-btn">重新載入</span></div></div>
                 <div class="sa-ghostcard"></div>
                 <div class="sa-menu open-a">
                   <div class="sa-mh">擴充功能</div>
@@ -1622,7 +1651,7 @@
 <!-- ===================== FOOTER ===================== -->
 <footer>
   <div class="wrap">
-    <p>本頁圖文為擴充功能安裝教學，互動示範為操作流程示意動畫（目前版本 v1.2.0），僅供學習參考。</p>
+    <p>本頁圖文為擴充功能安裝教學，互動示範為操作流程示意動畫（目前版本 v1.3.0），僅供學習參考。</p>
     <div class="foot-links">
       <a href="#demo">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
