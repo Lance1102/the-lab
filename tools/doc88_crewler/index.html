@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Doc88全能下載助手 v1.2.0">
 <meta property="og:description" content="在 Chrome / Edge 以開發人員模式手動安裝擴充功能的完整圖文步驟，附互動操作示範與版本更新說明。">
-<meta property="og:image" content="https://lance1102.github.io/the-lab/doc88_crewler/images/05.png">
+<meta property="og:image" content="https://lance1102.github.io/the-lab/tools/doc88_crewler/images/05.png">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -680,33 +680,334 @@
   .dl-btn:hover { background: var(--accent-dark); text-decoration: none; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(234,90,45,.4); }
   .dl-btn svg { width: 18px; height: 18px; }
   .dl-btn .dl-size { font-weight: 500; font-size: 12.5px; opacity: .9; background: rgba(255,255,255,.22); padding: 2px 9px; border-radius: 999px; }
+  /* Keep the label and the size chip on one line each; on narrow screens the chip drops below */
+  .dl-btn { flex-wrap: wrap; justify-content: center; row-gap: 4px; max-width: 100%; }
+  .dl-btn > * { white-space: nowrap; }
 
   .step-figure { margin: 0; padding: 0 18px 18px; }
-  .step-figure .img-frame {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fbfbfc;
+  .step-figure .sa { box-shadow: var(--shadow-sm); }
+
+  /* ---------- Step illustrations: drawn mock UI instead of screenshots ----------
+     Base styles = the final state (what print and no-JS show).
+     With JS, each part runs a keyframe loop on one shared cycle (--cyc):
+     cursor A clicks at ~22%, effect A at ~24%; cursor B clicks at ~59%, effect B at ~61%;
+     the final state holds until ~93%, then resets. Paused until the figure is on screen. */
+  .sa {
+    --cyc: 9s;
     position: relative;
-    cursor: zoom-in;
+    container: sa / inline-size;
+    border: 1px solid #d3d6db;
+    border-radius: 12px;
+    background: #dfe1e5;
+    overflow: hidden;
+    user-select: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-  .step-figure img { display: block; width: 100%; height: auto; }
-  .zoom-hint {
-    position: absolute;
-    right: 12px; bottom: 12px;
-    background: rgba(31,35,40,.72);
-    color: #fff;
-    font-size: 12px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    display: inline-flex; align-items: center; gap: 5px;
-    opacity: 0;
-    transition: opacity .2s ease;
+  .sa-in { font-size: 12.5px; line-height: 1.45; color: #3c4043; }
+  .sa .bw-top { padding-top: 7px; }
+  .sa .bw-bar { gap: 6px; }
+  .sa svg.ic { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .sa .bw-ico svg.ic { width: 16px; height: 16px; }
+  .sa-body { position: relative; background: #fff; }
+
+  /* Pointer and click ring (same look as the demo cursor) */
+  .sa-cur {
+    position: absolute; left: 50%; top: 55%; z-index: 10;
+    width: 20px; height: 20px;
+    margin: -2px 0 0 -3px;
     pointer-events: none;
-    backdrop-filter: blur(2px);
+    opacity: 0;
   }
-  .step-figure .img-frame:hover .zoom-hint { opacity: 1; }
-  .zoom-hint svg { width: 13px; height: 13px; fill: #fff; }
+  .sa .sa-cur svg { position: relative; z-index: 1; display: block; width: 20px; height: 20px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+  .sa-cur .ring { position: absolute; left: -11px; top: -12px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
+
+  /* Where each pointer starts its trip, relative to its target */
+  .sa-1 .sa-cur.a { --fx: -15em; --fy: 9em; }
+  .sa-1 .sa-cur.b { --fx: 6em; --fy: -9em; }
+  .sa-2 .sa-cur.a { --fx: 12em; --fy: -8em; }
+  .sa-2 .sa-cur.b { --fx: -8em; --fy: 14em; }
+  .sa-3 .sa-cur.a { --fx: 9em; --fy: 5em; }
+  .sa-4 .sa-cur.a { --fx: 10em; --fy: 7em; }
+  .sa-4 .sa-cur.b { --fx: -14em; --fy: -6em; }
+  .sa-5 .sa-cur.a { --fx: -15em; --fy: 10em; }
+  .sa-5 .sa-cur.b { --fx: 3em; --fy: -9em; }
+
+  /* Target highlight and callout label */
+  .sa-hit { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 5px rgba(234,90,45,.16); }
+  .sa-tag {
+    position: absolute; z-index: 8;
+    display: inline-flex; align-items: center; gap: .45em;
+    background: var(--accent); color: #fff;
+    font-size: 12px; font-weight: 700; line-height: 1.3;
+    padding: .3em .75em .3em .35em;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(234,90,45,.35);
+    pointer-events: none;
+  }
+  .sa-tag b { display: inline-flex; align-items: center; justify-content: center; width: 1.45em; height: 1.45em; border-radius: 50%; background: #fff; color: var(--accent-dark); font-size: .9em; }
+  .sa-tag.solo { padding-left: .8em; }
+
+  /* Shared mock parts */
+  .sa-xi { flex: none; width: 1.6em; height: 1.6em; border-radius: .45em; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: .85em; background: var(--c, #9aa0a6); }
+  .sa-xi svg.ic { width: 1.05em; height: 1.05em; }
+  .sa-xi.doc { background: #4CAF50; }
+  .sa-btn {
+    position: relative;
+    display: inline-flex; align-items: center; gap: .4em;
+    border: 1px solid #dadce0; border-radius: .5em;
+    background: #fff; color: #1f2328;
+    padding: .3em .75em;
+    white-space: nowrap;
+  }
+  .sa-btn.pri { background: #1e88e5; border-color: #1e88e5; color: #fff; font-weight: 700; }
+  .sa-tgl { position: relative; flex: none; width: 2.6em; height: 1.4em; border-radius: 999px; background: #1e88e5; }
+  .sa-tgl i { position: absolute; top: .2em; left: .2em; width: 1em; height: 1em; border-radius: 50%; background: #fff; translate: 1.2em 0; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .sa-tgl.sm { width: 2.2em; height: 1.2em; }
+  .sa-tgl.sm i { width: .8em; height: .8em; translate: 1em 0; }
+  .sa-ghost { display: block; height: .55em; border-radius: 999px; background: #e8eaed; }
+  .sa-new { flex: none; font-size: .78em; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border: 1px solid rgba(234,90,45,.3); padding: 0 .55em; border-radius: 999px; }
+
+  /* Extensions menu (steps 1 and 5) */
+  .sa-menu {
+    position: absolute; z-index: 4;
+    top: .5em; right: .7em;
+    width: min(19.5em, calc(100% - 1.4em));
+    background: #fff;
+    border-radius: .8em;
+    padding: .55em 0 .45em;
+    box-shadow: 0 10px 26px rgba(31,35,40,.18), 0 0 0 1px rgba(31,35,40,.07);
+    transform-origin: top right;
+  }
+  .sa-mh { padding: .1em 1em .45em; font-weight: 700; color: #1f2328; }
+  .sa-row { position: relative; display: flex; align-items: center; gap: .7em; padding: .4em .5em .4em .65em; margin: 0 .35em; border-radius: .55em; }
+  .sa-row > span:not(.sa-xi):not(.sa-new):not(.tail) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sa-row .tail { margin-left: auto; display: inline-flex; align-items: center; gap: .3em; color: #5f6368; flex: none; }
+  .sa-row.cur { background: var(--accent-softer); }
+  .sa-pinb { position: relative; width: 1.9em; height: 1.9em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+  .sa-pinb svg.ic { fill: var(--accent); color: var(--accent-dark); }
+  .sa-mf { border-top: 1px solid #eceef1; margin-top: .4em; padding-top: .35em; }
+  .sa-mitem { position: relative; display: flex; align-items: center; gap: .7em; padding: .4em .65em; margin: 0 .35em; border-radius: .55em; color: #1f2328; }
+  .sa-mitem svg.ic { color: #5f6368; }
+  .sa .bw-ico.sa-puz { position: relative; background: #e8eaed; }
+  .sa-pinned { position: relative; flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+  .sa-pinned .sa-xi { width: 20px; height: 20px; font-size: 11px; border-radius: 6px; }
+
+  /* Step 1: new tab page + menu */
+  .sa-1 .sa-body { height: 16em; }
+  .sa-ntp { position: absolute; left: 1.4em; top: 2.2em; width: calc(100% - 25em); display: flex; flex-direction: column; align-items: center; gap: 1.1em; }
+  .sa-ntp .pill { width: 100%; height: 2.3em; border-radius: 999px; border: 1px solid #e3e5e8; box-shadow: 0 1px 4px rgba(31,35,40,.06); }
+  .sa-ntp .tiles { display: flex; gap: 1em; }
+  .sa-ntp .tiles i { width: 2.6em; height: 2.6em; border-radius: 50%; background: #f1f3f4; }
+  .sa-1 .sa-puz .sa-tag { right: calc(100% + .5em); top: 50%; transform: translateY(-50%); }
+  .sa-1 .sa-mitem .sa-tag { right: calc(100% + 1.2em); top: 50%; transform: translateY(-50%); }
+
+  /* Step 2: chrome://extensions with the developer-mode toggle */
+  .sa-ext { display: grid; grid-template-columns: 13.5em minmax(0, 1fr); min-height: 19.5em; }
+  .sa-side { position: relative; display: flex; flex-direction: column; gap: .15em; padding: 1em .9em; border-right: 1px solid #eceef1; }
+  .sa-side-h { font-size: 1.3em; font-weight: 700; color: #1f2328; margin: 0 0 .45em .3em; }
+  .sa-nav { display: flex; align-items: center; gap: .55em; padding: .35em .6em; border-radius: .5em; }
+  .sa-nav.on { background: #eef0f3; color: #1f2328; font-weight: 500; }
+  .sa-dev { position: relative; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .6em; padding: .55em .6em; border-radius: .6em; color: #1f2328; font-weight: 500; }
+  .sa-dev .sa-tag { left: 0; bottom: calc(100% + .7em); }
+  .sa-main { display: flex; flex-direction: column; gap: .75em; min-width: 0; padding: 1em 1.1em; }
+  .sa-devbar { position: relative; z-index: 4; margin-bottom: 1.9em; display: flex; flex-wrap: wrap; align-items: center; gap: .45em; }
+  .sa-devbar .lab { color: #1f2328; font-weight: 500; margin-right: auto; }
+  .sa-devbar .sa-btn .sa-tag { left: 0; top: calc(100% + .7em); }
+  .sa-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .15em .8em; align-items: start; border: 1px solid #e3e5e8; border-radius: .8em; padding: .75em .9em; background: #fff; }
+  .sa-card .nm { color: #1f2328; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sa-card .nm small { font-weight: 400; color: #5f6368; margin-left: .4em; font-size: .9em; }
+  .sa-card .ds { display: flex; flex-direction: column; gap: .4em; margin-top: .35em; }
+  .sa-card .acts { grid-column: 2; display: flex; gap: .4em; margin-top: .55em; }
+  .sa-card .acts .sa-btn { font-size: .88em; padding: .15em .6em; }
+
+  /* Step 3: zip -> extension folder */
+  .sa-wh { display: flex; align-items: center; gap: .55em; padding: .5em .9em; background: #f3f4f6; border-bottom: 1px solid #e3e5e8; color: #1f2328; }
+  .sa-wh .ctl { margin-left: auto; display: inline-flex; gap: 1.1em; color: #5f6368; }
+  .sa-desk { position: relative; display: flex; align-items: center; justify-content: center; gap: 1.2em; min-height: 17.5em; padding: 2.6em 9em 1.6em 1em; background: #fff; }
+  .sa-zip, .sa-fold { position: relative; display: flex; flex-direction: column; align-items: center; gap: .35em; padding: .45em .6em; border-radius: .6em; }
+  .sa-zip svg { width: 3.6em; height: 4.4em; }
+  .sa-fold svg { width: 5.2em; height: 4.4em; }
+  .sa-zip span, .sa-fold > span { font-weight: 500; color: #1f2328; white-space: nowrap; }
+  .sa-arrow { display: flex; flex-direction: column; align-items: center; gap: .2em; color: var(--accent-dark); font-weight: 700; font-size: .95em; }
+  .sa-arrow svg { width: 5.5em; height: 1.6em; overflow: visible; }
+  .sa-arrow path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .sa-files { position: absolute; left: calc(100% + .7em); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .35em; }
+  .sa-files span { display: inline-flex; align-items: center; gap: .4em; padding: .2em .6em; background: #f6f7f9; border: 1px solid #e3e5e8; border-radius: .4em; font-size: .9em; white-space: nowrap; color: #1f2328; }
+  .sa-files svg.ic { width: 1em; height: 1em; color: #5f6368; }
+  .sa-fold .sa-tag { left: 50%; bottom: calc(100% + .7em); transform: translateX(-50%); }
+
+  /* Step 4: OS folder picker over the extensions page */
+  .sa-4 .sa-body { min-height: 21.5em; background: #f6f7f9; overflow: hidden; }
+  .sa-under { position: absolute; inset: 0; display: grid; grid-template-columns: 11em 1fr; gap: 1.2em; padding: 1em; }
+  .sa-under > div { display: flex; flex-direction: column; gap: .7em; }
+  .sa-under .blk { height: 4.5em; border-radius: .7em; background: #fff; border: 1px solid #e8eaed; }
+  .sa-dlg {
+    position: relative; z-index: 3;
+    width: min(35em, calc(100% - 1.6em));
+    margin: .9em auto;
+    background: #fff;
+    border-radius: .6em;
+    box-shadow: 0 14px 32px rgba(31,35,40,.24), 0 0 0 1px rgba(31,35,40,.1);
+  }
+  .sa-dt { display: flex; align-items: center; gap: .5em; padding: .45em .8em; background: #f3f4f6; border-radius: .6em .6em 0 0; color: #1f2328; font-weight: 500; }
+  .sa-dt .x { margin-left: auto; color: #5f6368; }
+  .sa-dp { display: flex; align-items: center; gap: .6em; padding: .45em .8em; border-bottom: 1px solid #eceef1; color: #5f6368; }
+  .sa-dp .path { flex: 1; min-width: 0; padding: .15em .7em; border: 1px solid #dadce0; border-radius: .35em; color: #1f2328; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sa-dm { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); min-height: 8.6em; }
+  .sa-dnav { display: flex; flex-direction: column; gap: .1em; padding: .5em .4em; border-right: 1px solid #eceef1; }
+  .sa-dnav span { display: flex; align-items: center; gap: .5em; padding: .2em .5em; border-radius: .35em; white-space: nowrap; }
+  .sa-dnav span.on { background: #e8eaed; color: #1f2328; }
+  .sa-dnav svg { width: 1.2em; height: 1em; flex: none; }
+  .sa-dfiles { position: relative; display: flex; align-items: flex-start; gap: .5em; padding: .7em; }
+  .sa-fi { position: relative; display: flex; flex-direction: column; align-items: center; gap: .25em; width: 6.4em; padding: .45em .3em .35em; border-radius: .4em; border: 1px solid transparent; }
+  .sa-fi svg { width: 3.2em; height: 2.8em; }
+  .sa-fi span { font-size: .92em; color: #1f2328; white-space: nowrap; }
+  .sa-fi.sel { background: #cce4f7; border-color: #99c9ef; }
+  .sa-fi.dim { opacity: .55; }
+  .sa-fi .sa-tag { left: calc(100% + .5em); top: .7em; }
+  .sa-df { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; padding: .6em .8em .7em; border-top: 1px solid #eceef1; }
+  .sa-field { flex: 1; min-width: 7em; height: 1.9em; display: flex; align-items: center; padding: 0 .5em; border: 1px solid #c9cdd2; border-radius: .3em; color: #1f2328; }
+  .sa-field span { white-space: nowrap; }
+  .sa-df .btns { display: flex; gap: .5em; margin-left: auto; }
+  .sa-df .sa-btn.pri .sa-tag { right: 0; bottom: calc(100% + .7em); }
+
+  /* Step 5: installed card + pin in the menu */
+  .sa-5 .sa-body { height: 18.5em; }
+  .sa-5 .sa-card { position: absolute; left: .9em; top: .9em; width: calc(100% - 23em); }
+  .sa-5 .sa-ghostcard { position: absolute; left: .9em; top: 9.4em; width: calc(100% - 23em); height: 5.5em; border: 1px solid #eceef1; border-radius: .8em; }
+  .sa-5 .sa-pinb .sa-tag { right: -.3em; top: calc(100% + .5em); }
+  .sa-5 .sa-mf { margin-top: 2.4em; }
+
+  /* Narrow figures (phones): drop secondary parts so the target stays legible */
+  @container sa (max-width: 560px) {
+    .sa-in { font-size: 11.5px; }
+    .sa .bw-tab { max-width: 70%; }
+    .sa .bw-ico.opt { display: none; }
+    .sa-ntp, .sa-5 .sa-card, .sa-5 .sa-ghostcard { display: none; }
+    .sa-1 .sa-body { height: 17em; }
+    .sa-field { flex-basis: 100%; }
+    .sa-df .sa-btn.pri .sa-tag { right: calc(100% + .6em); bottom: auto; top: 50%; transform: translateY(-50%); }
+    .sa-4 .sa-cur.b { --fx: -6em; --fy: -9em; }
+    .sa-1 .sa-mitem .sa-tag { right: .2em; top: calc(100% + .9em); transform: none; }
+    .sa-1 .sa-puz .sa-tag { display: none; }
+    .sa-ext { grid-template-columns: minmax(0, 1fr); }
+    .sa-side { border-right: 0; border-bottom: 1px solid #eceef1; padding: .6em .7em; }
+    .sa-side-h, .sa-nav { display: none; }
+    .sa-dev { margin-top: 0; }
+    .sa-dev .sa-tag { left: auto; right: 4em; bottom: auto; top: 50%; transform: translateY(-50%); }
+    .sa-2 .sa-cur.b { --fx: 10em; --fy: -3.5em; }
+    .sa-main { padding: .8em .7em; }
+    .sa-devbar .lab { display: none; }
+    .sa-desk { gap: .5em; padding: 2.8em .5em 5.6em; }
+    .sa-arrow svg { width: 3.4em; }
+    .sa-files { left: auto; right: 0; top: calc(100% + .4em); transform: none; flex-direction: row; }
+    .sa-files span:nth-child(3) { display: none; }
+    .sa-dm { grid-template-columns: minmax(0, 1fr); }
+    .sa-dnav { display: none; }
+    .sa-under { grid-template-columns: minmax(0, 1fr); }
+    .sa-under > div:first-child { display: none; }
+    .sa-5 .sa-body { height: 17.5em; }
+  }
+
+  /* Motion (JS only; without JS, or in print, the final state shows) */
+  .js .sa .sa-cur.a { animation: saCurA var(--cyc) infinite both; }
+  .js .sa .sa-cur.a .ring { animation: saRingA var(--cyc) infinite both; }
+  .js .sa .sa-cur.b { animation: saCurB var(--cyc) infinite both; }
+  .js .sa .sa-cur.b .ring { animation: saRingB var(--cyc) infinite both; }
+  .js .sa .in-a { animation: saInA var(--cyc) infinite both; }
+  .js .sa .in-b { animation: saInB var(--cyc) infinite both; }
+  .js .sa .open-a { animation: saOpenA var(--cyc) infinite both; }
+  .js .sa .hit-a { animation: saHitA var(--cyc) infinite both; }
+  .js .sa .hit-b { animation: saHitB var(--cyc) infinite both; }
+  .js .sa .press-a { animation: saPressA var(--cyc) infinite both; }
+  .js .sa .sa-tgl.anim { animation: saTglTrack var(--cyc) infinite both; }
+  .js .sa .sa-tgl.anim i { animation: saTglKnob var(--cyc) infinite both; }
+  .js .sa .sel-a { animation: saSel var(--cyc) infinite both; }
+  .js .sa .type-a { animation: saType var(--cyc) infinite both; }
+  .js .sa .pin-b svg.ic { animation: saPin var(--cyc) infinite both; }
+  .js .sa .pop-b { animation: saPopB var(--cyc) infinite both; }
+  .js .sa .zip-a { animation: saZip var(--cyc) infinite both; }
+  .js .sa .sa-arrow path { animation: saDraw var(--cyc) infinite both; }
+  .js .sa .sa-arrow .lab { animation: saInA var(--cyc) infinite both; }
+  .js .sa .fold-in { animation: saFold var(--cyc) infinite both; }
+  .js .sa .sa-files span { animation: saFile var(--cyc) infinite both; }
+  .js .sa .sa-files span:nth-child(2) { animation-delay: .25s; }
+  .js .sa .sa-files span:nth-child(3) { animation-delay: .5s; }
+  .js .sa:not(.play), .js .sa:not(.play) * { animation-play-state: paused !important; }
+
+  @keyframes saCurA {
+    0%, 4% { opacity: 0; translate: var(--fx) var(--fy); scale: 1; }
+    7% { opacity: 1; translate: var(--fx) var(--fy); animation-timing-function: cubic-bezier(.5, 0, .25, 1); }
+    20% { translate: 0 0; scale: 1; }
+    22% { scale: .82; }
+    24% { scale: 1; }
+    33% { opacity: 1; translate: 0 0; }
+    37%, 100% { opacity: 0; translate: 0 0; scale: 1; }
+  }
+  @keyframes saCurB {
+    0%, 41% { opacity: 0; translate: var(--fx) var(--fy); scale: 1; }
+    44% { opacity: 1; translate: var(--fx) var(--fy); animation-timing-function: cubic-bezier(.5, 0, .25, 1); }
+    57% { translate: 0 0; scale: 1; }
+    59% { scale: .82; }
+    61% { scale: 1; }
+    74% { opacity: 1; translate: 0 0; }
+    78%, 100% { opacity: 0; translate: 0 0; scale: 1; }
+  }
+  @keyframes saRingA { 0%, 21.9% { opacity: 0; scale: .3; } 22% { opacity: .9; scale: .3; } 29%, 100% { opacity: 0; scale: 1.8; } }
+  @keyframes saRingB { 0%, 58.9% { opacity: 0; scale: .3; } 59% { opacity: .9; scale: .3; } 66%, 100% { opacity: 0; scale: 1.8; } }
+  @keyframes saInA { 0%, 24% { opacity: 0; translate: 0 -.4em; } 29%, 93% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 -.4em; } }
+  @keyframes saInB { 0%, 61% { opacity: 0; translate: 0 -.4em; } 66%, 93% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 -.4em; } }
+  @keyframes saOpenA { 0%, 23% { opacity: 0; scale: .94; } 28%, 93% { opacity: 1; scale: 1; } 97%, 100% { opacity: 0; scale: .94; } }
+  @keyframes saPressA { 0%, 22% { background-color: transparent; } 24%, 93% { background-color: #e8eaed; } 97%, 100% { background-color: transparent; } }
+  @keyframes saHitA {
+    0%, 23% { outline-color: transparent; box-shadow: 0 0 0 0 rgba(234,90,45,0); }
+    25% { outline-color: var(--accent); box-shadow: 0 0 0 0 rgba(234,90,45,.5); }
+    34% { box-shadow: 0 0 0 12px rgba(234,90,45,0); }
+    40%, 93% { outline-color: var(--accent); box-shadow: 0 0 0 5px rgba(234,90,45,.16); }
+    97%, 100% { outline-color: transparent; box-shadow: 0 0 0 0 rgba(234,90,45,0); }
+  }
+  @keyframes saHitB {
+    0%, 60% { outline-color: transparent; box-shadow: 0 0 0 0 rgba(234,90,45,0); }
+    62% { outline-color: var(--accent); box-shadow: 0 0 0 0 rgba(234,90,45,.5); }
+    71% { box-shadow: 0 0 0 12px rgba(234,90,45,0); }
+    75% { box-shadow: 0 0 0 0 rgba(234,90,45,.45); }
+    84% { box-shadow: 0 0 0 12px rgba(234,90,45,0); }
+    89%, 93% { outline-color: var(--accent); box-shadow: 0 0 0 5px rgba(234,90,45,.16); }
+    97%, 100% { outline-color: transparent; box-shadow: 0 0 0 0 rgba(234,90,45,0); }
+  }
+  @keyframes saTglTrack { 0%, 23% { background-color: #bdc1c6; } 27%, 93% { background-color: #1e88e5; } 97%, 100% { background-color: #bdc1c6; } }
+  @keyframes saTglKnob { 0%, 23% { translate: 0 0; } 27%, 93% { translate: 1.2em 0; } 97%, 100% { translate: 0 0; } }
+  @keyframes saSel {
+    0%, 23% { background-color: transparent; border-color: transparent; }
+    25%, 93% { background-color: #cce4f7; border-color: #99c9ef; }
+    97%, 100% { background-color: transparent; border-color: transparent; }
+  }
+  @keyframes saType {
+    0%, 25% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(9, end); }
+    34%, 93% { clip-path: inset(0 0 0 0); }
+    97%, 100% { clip-path: inset(0 100% 0 0); }
+  }
+  @keyframes saPin {
+    0%, 60% { fill: transparent; color: #5f6368; }
+    63%, 93% { fill: var(--accent); color: var(--accent-dark); }
+    97%, 100% { fill: transparent; color: #5f6368; }
+  }
+  @keyframes saPopB { 0%, 62% { opacity: 0; scale: .4; } 67% { opacity: 1; scale: 1.18; } 71%, 93% { opacity: 1; scale: 1; } 97%, 100% { opacity: 0; scale: .4; } }
+  @keyframes saZip { 0%, 21% { scale: 1; } 22% { scale: .9; } 23% { scale: 1; } 24% { scale: .9; } 26%, 100% { scale: 1; } }
+  @keyframes saDraw { 0%, 25% { stroke-dashoffset: 1; } 34%, 93% { stroke-dashoffset: 0; } 97%, 100% { stroke-dashoffset: 1; } }
+  @keyframes saFold {
+    0%, 33% { opacity: 0; scale: .6; outline-color: transparent; box-shadow: 0 0 0 0 rgba(234,90,45,0); }
+    38% { opacity: 1; scale: 1.06; }
+    42% { scale: 1; }
+    60% { outline-color: transparent; box-shadow: 0 0 0 0 rgba(234,90,45,0); }
+    62% { outline-color: var(--accent); box-shadow: 0 0 0 0 rgba(234,90,45,.5); }
+    71% { box-shadow: 0 0 0 12px rgba(234,90,45,0); }
+    80%, 93% { opacity: 1; scale: 1; outline-color: var(--accent); box-shadow: 0 0 0 5px rgba(234,90,45,.16); }
+    97%, 100% { opacity: 0; scale: .6; outline-color: transparent; box-shadow: 0 0 0 0 rgba(234,90,45,0); }
+  }
+  @keyframes saFile { 0%, 41% { opacity: 0; translate: -1.2em 0; scale: .6; } 47%, 93% { opacity: 1; translate: 0 0; scale: 1; } 97%, 100% { opacity: 0; translate: -1.2em 0; scale: .6; } }
   figcaption { color: var(--muted); font-size: 13.5px; margin-top: 12px; padding: 0 4px; display: flex; gap: 8px; align-items: flex-start; }
   figcaption svg { width: 16px; height: 16px; fill: var(--accent); flex: none; margin-top: 3px; }
 
@@ -766,30 +1067,6 @@
   footer .foot-links a:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.4); text-decoration: none; }
   footer .foot-links svg { width: 16px; height: 16px; fill: currentColor; }
 
-  /* ---------- Lightbox ---------- */
-  #lightbox {
-    position: fixed; inset: 0;
-    background: rgba(15,17,20,.9);
-    display: none;
-    align-items: center; justify-content: center;
-    z-index: 300;
-    padding: 24px;
-    cursor: zoom-out;
-    backdrop-filter: blur(3px);
-  }
-  #lightbox.open { display: flex; animation: fade .2s ease; }
-  #lightbox img { max-width: 100%; max-height: 92vh; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
-  #lightbox .close {
-    position: absolute; top: 18px; right: 22px;
-    width: 42px; height: 42px; border-radius: 50%;
-    background: rgba(255,255,255,.12);
-    border: 0; color: #fff; font-size: 24px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: background .15s ease;
-  }
-  #lightbox .close:hover { background: rgba(255,255,255,.25); }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-
   /* ---------- Reveal on scroll (JS-gated: without JS everything stays visible) ---------- */
   .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
   .js .reveal.in { opacity: 1; transform: none; }
@@ -805,20 +1082,15 @@
     .cta-row { width: 100%; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .js .reveal, .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-    /* The interactive demo keeps its motion (it has its own pause control) */
-    :where(*):not(.demo, .demo *) { transition: none !important; animation: none !important; }
-  }
-
   @media print {
-    #progress, .demo-chips, .demo-foot, .demo-cursor { display: none !important; }
+    #progress, .demo-chips, .demo-foot, .demo-cursor, .sa-cur { display: none !important; }
     .js .reveal { opacity: 1 !important; transform: none !important; }
     .demo-stage { box-shadow: none; break-inside: avoid; }
     .demo-print { display: block; margin: 16px 0 0; padding-left: 1.3em; color: var(--muted); font-size: 13.5px; }
     .demo-print li { margin: 4px 0; }
     .demo-print b { color: var(--ink); }
+    .sa, .sa * { animation: none !important; }
+    .step-figure { break-inside: avoid; }
   }
 </style>
 </head>
@@ -1087,10 +1359,36 @@
 <!-- ===================== STEPS ===================== -->
 <section id="steps">
   <div class="wrap">
+    <!-- Icon sprite for the step illustrations -->
+    <svg class="sa-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-puz" viewBox="0 0 24 24"><path d="M19.44 7.85c-.05.32.06.65.29.88l1.57 1.57a2.41 2.41 0 0 1 0 3.41l-1.61 1.61a.98.98 0 0 1-.84.28c-.47-.07-.8-.48-.97-.93a2.5 2.5 0 1 0-3.21 3.21c.45.17.86.5.93.97a.98.98 0 0 1-.28.84l-1.61 1.61a2.41 2.41 0 0 1-3.41 0l-1.57-1.57a1.03 1.03 0 0 0-.88-.29c-.49.07-.84.5-1.02.97a2.5 2.5 0 1 1-3.24-3.24c.46-.18.89-.53.97-1.02a1.03 1.03 0 0 0-.29-.88L2.7 13.7a2.41 2.41 0 0 1 0-3.41L4.23 8.77c.24-.24.58-.35.92-.3.52.08.88.53 1.07 1.01a2.5 2.5 0 1 0 3.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92L10.3 2.7a2.41 2.41 0 0 1 3.41 0l1.57 1.57c.23.23.56.34.88.29.49-.07.84-.5 1.02-.97a2.5 2.5 0 1 1 3.24 3.24c-.46.18-.89.53-.97 1.02z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.4a7 7 0 0 1 11.6 0"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+      <symbol id="i-fwd" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+      <symbol id="i-reload" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></symbol>
+      <symbol id="i-dir" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+      <symbol id="i-min" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+      <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></symbol>
+      <symbol id="i-cur" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#fff" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 64 54"><path d="M4 8a4 4 0 0 1 4-4h16l6 6h26a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#e9a92d"/><path d="M4 18a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#ffd166"/><path d="M4 20h56" stroke="#f7c04a" stroke-width="2"/></symbol>
+      <symbol id="i-zip" viewBox="0 0 48 58"><path d="M6 4a3 3 0 0 1 3-3h21l13 13v40a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#eef1f5" stroke="#9aa3ad" stroke-width="2"/><path d="M30 1v13h13" fill="#dfe4ea" stroke="#9aa3ad" stroke-width="2" stroke-linejoin="round"/><path d="M20 4h4v4h-4zM16 8h4v4h-4zM20 12h4v4h-4zM16 16h4v4h-4zM20 20h4v4h-4zM16 24h4v4h-4z" fill="#5f6b78"/><rect x="15" y="30" width="10" height="12" rx="2" fill="#fff" stroke="#5f6b78" stroke-width="2"/><rect x="8" y="44" width="32" height="9" rx="2" fill="#ea5a2d"/><text x="24" y="51" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="system-ui, sans-serif">ZIP</text></symbol>
+    </svg>
     <div class="section-head reveal">
       <div class="kicker">Step by Step</div>
       <h2>圖文步驟</h2>
-      <p>依序完成以下 5 個步驟，即可手動安裝擴充功能。點圖片可放大檢視。</p>
+      <p>依序完成以下 5 個步驟，即可手動安裝擴充功能。每一步都附示意動畫，標出要點的位置。</p>
     </div>
 
     <div class="overview reveal">
@@ -1113,9 +1411,28 @@
           </div>
         </div>
         <figure class="step-figure">
-          <div class="img-frame">
-            <img class="zoomable" src="images/01.png" alt="瀏覽器擴充功能選單，反白顯示「管理擴充功能」選項" loading="lazy" width="1306" height="785">
-            <span class="zoom-hint"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>點擊放大</span>
+          <div class="sa sa-1" role="img" aria-label="示意圖：點瀏覽器工具列右上角的拼圖圖示，展開的擴充功能選單最下方就是「管理擴充功能」。">
+            <div class="sa-in">
+              <div class="bw-top"><span class="bw-dots"><i></i><i></i><i></i></span><span class="bw-tab"><svg class="ic" viewBox="0 0 24 24"><use href="#i-globe"/></svg><span>新分頁</span></span></div>
+              <div class="bw-bar">
+                <span class="bw-ico opt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-back"/></svg></span>
+                <span class="bw-ico opt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-reload"/></svg></span>
+                <span class="bw-url"><svg class="ic" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>搜尋或輸入網址</span></span>
+                <span class="bw-ico sa-puz press-a"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span class="sa-tag in-a"><b>1</b>拼圖圖示</span><span class="sa-cur a"><span class="ring"></span><svg viewBox="0 0 24 24"><use href="#i-cur"/></svg></span></span>
+                <span class="bw-ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"/></svg></span>
+              </div>
+              <div class="sa-body">
+                <div class="sa-ntp"><span class="pill"></span><span class="tiles"><i></i><i></i><i></i><i></i></span></div>
+                <div class="sa-menu open-a">
+                  <div class="sa-mh">擴充功能</div>
+                  <div class="sa-row"><span class="sa-xi" style="--c:#7b8cde">A</span><span>範例擴充功能 A</span><span class="tail"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-more"/></svg></span></div>
+                  <div class="sa-row"><span class="sa-xi" style="--c:#4db6ac">B</span><span>範例擴充功能 B</span><span class="tail"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-more"/></svg></span></div>
+                  <div class="sa-mf">
+                    <div class="sa-mitem sa-hit hit-b"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg><span>管理擴充功能</span><span class="sa-tag in-b"><b>2</b>管理擴充功能</span><span class="sa-cur b"><span class="ring"></span><svg viewBox="0 0 24 24"><use href="#i-cur"/></svg></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
           <figcaption><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>Chrome 與 Edge 皆可由此進入擴充功能管理頁面。</figcaption>
         </figure>
@@ -1131,9 +1448,28 @@
           </div>
         </div>
         <figure class="step-figure">
-          <div class="img-frame">
-            <img class="zoomable" src="images/02.png" alt="擴充功能管理頁面，標示左下角「開發人員模式」開關與右上角「載入解壓縮」按鈕" loading="lazy" width="1524" height="913">
-            <span class="zoom-hint"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>點擊放大</span>
+          <div class="sa sa-2" role="img" aria-label="示意圖：擴充功能頁面左下角的「開發人員模式」開關切換為開啟，頁面上方隨即出現「載入未封裝項目」（Edge 為「載入解壓縮」）等按鈕。">
+            <div class="sa-in">
+              <div class="bw-top"><span class="bw-dots"><i></i><i></i><i></i></span><span class="bw-tab"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span>擴充功能</span></span></div>
+              <div class="bw-bar"><span class="bw-ico opt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><span class="bw-ico opt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-reload"/></svg></span><span class="bw-url"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span>chrome://extensions</span></span><span class="bw-ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"/></svg></span></div>
+              <div class="sa-body sa-ext">
+                <div class="sa-side">
+                  <div class="sa-side-h">擴充功能</div>
+                  <span class="sa-nav on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg>我的擴充功能</span>
+                  <span class="sa-nav"><svg class="ic" viewBox="0 0 24 24"><use href="#i-kbd"/></svg>鍵盤快速鍵</span>
+                  <div class="sa-dev sa-hit hit-a"><span>開發人員模式</span><span class="sa-tgl anim"><i></i><span class="sa-cur a"><span class="ring"></span><svg viewBox="0 0 24 24"><use href="#i-cur"/></svg></span></span><span class="sa-tag in-a"><b>1</b>打開開關</span></div>
+                </div>
+                <div class="sa-main">
+                  <div class="sa-devbar in-a">
+                    <span class="sa-btn sa-hit hit-b">載入未封裝項目<span class="sa-tag in-b"><b>2</b>Edge 為「載入解壓縮」</span><span class="sa-cur b"><span class="ring"></span><svg viewBox="0 0 24 24"><use href="#i-cur"/></svg></span></span>
+                    <span class="sa-btn">封裝擴充功能</span>
+                    <span class="sa-btn">更新</span>
+                  </div>
+                  <div class="sa-card"><span class="sa-xi" style="--c:#7b8cde">A</span><div><div class="nm">範例擴充功能 A<small>2.4.0</small></div><div class="ds"><i class="sa-ghost" style="width:85%"></i><i class="sa-ghost" style="width:58%"></i></div></div><span class="sa-tgl sm"><i></i></span><div class="acts"><span class="sa-btn">詳細資料</span><span class="sa-btn">移除</span></div></div>
+                  <div class="sa-card"><span class="sa-xi" style="--c:#4db6ac">B</span><div><div class="nm">範例擴充功能 B<small>1.0.3</small></div><div class="ds"><i class="sa-ghost" style="width:85%"></i><i class="sa-ghost" style="width:58%"></i></div></div><span class="sa-tgl sm"><i></i></span><div class="acts"><span class="sa-btn">詳細資料</span><span class="sa-btn">移除</span></div></div>
+                </div>
+              </div>
+            </div>
           </div>
           <figcaption><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>未開啟開發人員模式時，不會顯示「載入解壓縮」按鈕。</figcaption>
         </figure>
@@ -1148,16 +1484,25 @@
             <p>先下載 <span class="kw">extension.zip</span> 壓縮檔，再將它解壓縮，得到一個 <span class="kw">extension 資料夾</span>（裡面含有 manifest.json 等檔案）。</p>
             <a class="dl-btn" href="images/extension.zip" download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              下載 extension.zip
+              <span>下載 extension.zip</span>
               <span class="dl-size">v1.2.0 · 約 77 KB</span>
             </a>
             <p class="dl-note">已經裝過舊版？請看下方注意事項的<a href="#tip-upgrade">「從舊版升級」</a>。</p>
           </div>
         </div>
         <figure class="step-figure">
-          <div class="img-frame">
-            <img class="zoomable" src="images/03.png" alt="將 extension.zip 解壓縮成 extension 資料夾的示意圖" loading="lazy" width="1098" height="620">
-            <span class="zoom-hint"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>點擊放大</span>
+          <div class="sa sa-3" role="img" aria-label="示意圖：在下載資料夾裡把 extension.zip 解壓縮，得到 extension 資料夾，裡面有 manifest.json、popup、content 等檔案。">
+            <div class="sa-in">
+              <div class="sa-wh"><svg class="ic" viewBox="0 0 24 24"><use href="#i-dir"/></svg><span>下載</span><span class="ctl"><svg class="ic" viewBox="0 0 24 24"><use href="#i-min"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-max"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg></span></div>
+              <div class="sa-desk">
+                <div class="sa-zip zip-a"><svg viewBox="0 0 48 58"><use href="#i-zip"/></svg><span>extension.zip</span><span class="sa-cur a"><span class="ring"></span><svg viewBox="0 0 24 24"><use href="#i-cur"/></svg></span></div>
+                <div class="sa-arrow"><span class="lab">解壓縮</span><svg viewBox="0 0 66 20"><path pathLength="1" d="M2 10h58M52 3l8 7-8 7"/></svg></div>
+                <div class="sa-fold sa-hit fold-in"><svg viewBox="0 0 64 54"><use href="#i-folder"/></svg><span>extension</span>
+                  <span class="sa-tag solo in-b">得到 extension 資料夾</span>
+                  <div class="sa-files"><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-file"/></svg>manifest.json</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-dir"/></svg>popup</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-dir"/></svg>content</span></div>
+                </div>
+              </div>
+            </div>
           </div>
           <figcaption><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>記得這個資料夾放在哪裡，下一步需要選取它。</figcaption>
         </figure>
@@ -1173,9 +1518,26 @@
           </div>
         </div>
         <figure class="step-figure">
-          <div class="img-frame">
-            <img class="zoomable" src="images/04.png" alt="檔案選取視窗，選擇 extension 資料夾並點擊「選擇資料夾」" loading="lazy" width="1524" height="913">
-            <span class="zoom-hint"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>點擊放大</span>
+          <div class="sa sa-4" role="img" aria-label="示意圖：按「載入未封裝項目」後跳出選取資料夾的視窗；點選 extension 資料夾本身（不是 zip 檔），再按「選擇資料夾」。">
+            <div class="sa-in">
+              <div class="bw-top"><span class="bw-dots"><i></i><i></i><i></i></span><span class="bw-tab"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span>擴充功能</span></span></div>
+              <div class="bw-bar"><span class="bw-ico opt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><span class="bw-ico opt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-reload"/></svg></span><span class="bw-url"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span>chrome://extensions</span></span><span class="bw-ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"/></svg></span></div>
+              <div class="sa-body">
+                <div class="sa-under"><div><span class="blk" style="height:2.2em"></span><span class="blk" style="height:2.2em"></span></div><div><span class="blk"></span><span class="blk"></span><span class="blk"></span></div></div>
+                <div class="sa-dlg">
+                  <div class="sa-dt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-dir"/></svg><span>選取擴充功能目錄</span><svg class="ic x" viewBox="0 0 24 24"><use href="#i-x"/></svg></div>
+                  <div class="sa-dp"><svg class="ic" viewBox="0 0 24 24"><use href="#i-back"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-fwd"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-up"/></svg><span class="path">本機 › 下載</span></div>
+                  <div class="sa-dm">
+                    <div class="sa-dnav"><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-dir"/></svg>桌面</span><span class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-dir"/></svg>下載</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-dir"/></svg>文件</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-dir"/></svg>本機</span></div>
+                    <div class="sa-dfiles">
+                      <div class="sa-fi dim"><svg viewBox="0 0 48 58"><use href="#i-zip"/></svg><span>extension.zip</span></div>
+                      <div class="sa-fi sel sel-a"><svg viewBox="0 0 64 54"><use href="#i-folder"/></svg><span>extension</span><span class="sa-tag in-a"><b>1</b>點選資料夾本身</span><span class="sa-cur a"><span class="ring"></span><svg viewBox="0 0 24 24"><use href="#i-cur"/></svg></span></div>
+                    </div>
+                  </div>
+                  <div class="sa-df"><span>資料夾：</span><span class="sa-field"><span class="type-a">extension</span></span><span class="btns"><span class="sa-btn pri sa-hit hit-b">選擇資料夾<span class="sa-tag in-b"><b>2</b>選擇資料夾</span><span class="sa-cur b"><span class="ring"></span><svg viewBox="0 0 24 24"><use href="#i-cur"/></svg></span></span><span class="sa-btn">取消</span></span></div>
+                </div>
+              </div>
+            </div>
           </div>
           <figcaption><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>請選取「資料夾」本身，而不是進入資料夾後再選內部檔案。</figcaption>
         </figure>
@@ -1191,9 +1553,22 @@
           </div>
         </div>
         <figure class="step-figure">
-          <div class="img-frame">
-            <img class="zoomable" src="images/05.png" alt="擴充功能已安裝於清單中，並可透過圖釘圖示固定於工具列" loading="lazy" width="1309" height="801">
-            <span class="zoom-hint"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>點擊放大</span>
+          <div class="sa sa-5" role="img" aria-label="示意圖：安裝好的「Doc88 PDF 生成器」出現在擴充功能清單；打開拼圖選單，按它旁邊的圖釘，圖示就會固定在工具列上。">
+            <div class="sa-in">
+              <div class="bw-top"><span class="bw-dots"><i></i><i></i><i></i></span><span class="bw-tab"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span>擴充功能</span></span></div>
+              <div class="bw-bar"><span class="bw-ico opt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><span class="bw-ico opt"><svg class="ic" viewBox="0 0 24 24"><use href="#i-reload"/></svg></span><span class="bw-url"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span>chrome://extensions</span></span><span class="sa-pinned pop-b"><span class="sa-xi doc"><svg class="ic" viewBox="0 0 24 24"><use href="#i-doc"/></svg></span></span><span class="bw-ico sa-puz press-a"><svg class="ic" viewBox="0 0 24 24"><use href="#i-puz"/></svg><span class="sa-cur a"><span class="ring"></span><svg viewBox="0 0 24 24"><use href="#i-cur"/></svg></span></span><span class="bw-ico"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"/></svg></span></div>
+              <div class="sa-body">
+                <div class="sa-card"><span class="sa-xi doc"><svg class="ic" viewBox="0 0 24 24"><use href="#i-doc"/></svg></span><div><div class="nm">Doc88 PDF 生成器<small>1.2.0</small></div><div class="ds"><i class="sa-ghost" style="width:85%"></i><i class="sa-ghost" style="width:58%"></i></div></div><span class="sa-tgl sm"><i></i></span><div class="acts"><span class="sa-btn">詳細資料</span><span class="sa-btn">移除</span><span class="sa-btn">重新載入</span></div></div>
+                <div class="sa-ghostcard"></div>
+                <div class="sa-menu open-a">
+                  <div class="sa-mh">擴充功能</div>
+                  <div class="sa-row"><span class="sa-xi" style="--c:#7b8cde">A</span><span>範例擴充功能 A</span><span class="tail"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-more"/></svg></span></div>
+                  <div class="sa-row"><span class="sa-xi" style="--c:#4db6ac">B</span><span>範例擴充功能 B</span><span class="tail"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg><svg class="ic" viewBox="0 0 24 24"><use href="#i-more"/></svg></span></div>
+                  <div class="sa-row cur"><span class="sa-xi doc"><svg class="ic" viewBox="0 0 24 24"><use href="#i-doc"/></svg></span><span>Doc88 PDF 生成器</span><span class="sa-new">新</span><span class="tail"><span class="sa-pinb sa-hit hit-b pin-b"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg><span class="sa-tag solo in-b">常用的話可以釘選</span><span class="sa-cur b"><span class="ring"></span><svg viewBox="0 0 24 24"><use href="#i-cur"/></svg></span></span><svg class="ic" viewBox="0 0 24 24"><use href="#i-more"/></svg></span></div>
+                  <div class="sa-mf"><div class="sa-mitem"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg><span>管理擴充功能</span></div></div>
+                </div>
+              </div>
+            </div>
           </div>
           <figcaption><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>安裝完成後即可正常使用該擴充功能。</figcaption>
         </figure>
@@ -1260,12 +1635,6 @@
     </div>
   </div>
 </footer>
-
-<!-- ===================== LIGHTBOX ===================== -->
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視圖片">
-  <button class="close" aria-label="關閉">&times;</button>
-  <img src="" alt="">
-</div>
 
 <script>
   // Reading progress bar
@@ -1655,27 +2024,18 @@
     requestAnimationFrame(tick);
   })();
 
-  // Lightbox for step images
-  var lb = document.getElementById('lightbox');
-  var lbImg = lb.querySelector('img');
-  function openLb(src, alt) {
-    lbImg.src = src;
-    lbImg.alt = alt || '';
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLb() {
-    lb.classList.remove('open');
-    lbImg.src = '';
-    document.body.style.overflow = '';
-  }
-  document.querySelectorAll('img.zoomable').forEach(function (img) {
-    img.addEventListener('click', function () { openLb(img.src, img.alt); });
-  });
-  lb.addEventListener('click', closeLb);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeLb();
-  });
+  // Step illustrations: loop only while on screen
+  (function () {
+    var arts = document.querySelectorAll('.sa');
+    if (!('IntersectionObserver' in window)) {
+      arts.forEach(function (a) { a.classList.add('play'); });
+      return;
+    }
+    var artIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('play', en.isIntersecting); });
+    }, { threshold: 0.35 });
+    arts.forEach(function (a) { artIo.observe(a); });
+  })();
 
   // Reveal on scroll (with failsafe so content is never left hidden)
   var reveals = document.querySelectorAll('.reveal');

@@ -1,0 +1,28 @@
+# CHANGELOG
+
+本檔記錄 The Lab 的結構與首頁變動。個別頁面內容的修改記在該頁自己的版本號，這裡只記「加了哪頁、搬了哪頁、首頁怎麼變」。
+
+格式：日期倒序，每筆用「新增／變更／搬移／移除」分類。
+
+## 2026-11-29 — 依主題分資料夾、首頁重做
+
+### 搬移
+- 根目錄的頁面與附件依主題搬進資料夾：`compliance/`、`compliance/references/`、`safety-testing/`、`drones/`、`ai-and-learning/`。
+- 對外頁面一併歸位：`doc88_crewler/` → `tools/doc88_crewler/`，`PRIVACY_POLICY.html` → `policies/PRIVACY_POLICY.html`。
+- 附屬資料夾跟著主頁面走：`bsmi-guide-files/`、`UL9540A-2026/`、`diagrams/`。
+
+### 新增
+- `README.html`：卡片式首頁，GitHub README 樣式標頭，每個連結一張主題底圖的水晶卡片。
+- `index.html`：網站根網址導向 `README.html`。
+- `404.html`：舊網址對照表，所有搬走的頁面、PDF、圖片與舊資料夾網址都自動導向新位置，讓已分享出去的連結繼續有效；根目錄不留轉址頁。頁面樣式與 README.html 一致（同款標頭列、毛玻璃卡片、淺／深色模式），顯示找不到的網址並提供回首頁與分類入口。
+- `.nojekyll`：關閉 Jekyll，避免 `README.md` 被轉成與 `README.html` 同名的頁面。
+- `INDEX.md`（完整檔案清單）、`CLAUDE.md`（維護規則）、本檔。
+- 原本沒列在首頁的 9 頁補上：Calm-Dashboard、Surge、drones、AI 協作除錯流程 ×2、精準提問力 ×2、無人機儀器清單查核 ×2。
+
+### 變更
+- `README.md` 改寫：分類導覽表、心智圖、每頁標籤與版本、延伸頁面摺疊、資料夾結構說明。
+- 頁面內寫死的完整網址改成新路徑（通風扇認證準備引導、UL 9540A 互動教學）。
+- Doc88 全能下載助手 v1.2.0 頁：
+  - YouTube 影片換成五段互動示範。
+  - 圖文步驟改成手繪示意動畫，不再用截圖。
+  - 移除「減少動態」時關閉動效的 CSS。

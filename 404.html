@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>找不到頁面 | The Lab</title>
+<!--
+  The Lab 404
+  設計規範：round-table:RT-engineering-doc-html 1.7.1 (round-table 1.44.1)，沿用 README.html 的樣式
+  舊網址轉址：GitHub Pages 找不到檔案時回傳本頁，下方腳本查 MAP 後立刻導向新位置。
+  本頁可能出現在任何深度的網址，所以站內連結一律用 /the-lab/ 開頭的絕對路徑。
+-->
+<meta name="design-system" content="round-table:RT-engineering-doc-html 1.7.1 (round-table 1.44.1)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7285'/%3E%3Cpath d='M13 6h6M14 6v7l-6 11a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-11V6' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10.5 21h11l1.6 3a1 1 0 0 1-1 1.5H9.9a1 1 0 0 1-1-1.5z' fill='%23fb8c5a'/%3E%3C/svg%3E">
+<script>
+// Old flat-layout paths (2026-11-29 restructure) -> new folders. Keys are unencoded paths below /the-lab/.
+(function () {
+  var MAP = {
+ "RoHS_step-by-step.html": "compliance/RoHS_step-by-step.html",
+ "2026-10-30_1500_臺灣RoHS含有標示_互動教學.html": "compliance/2026-10-30_1500_臺灣RoHS含有標示_互動教學.html",
+ "品名標示遵行規則.html": "compliance/品名標示遵行規則.html",
+ "BSMI技術文件準備指引.html": "compliance/BSMI技術文件準備指引.html",
+ "bsmi-guide-files/07_01_限用物質含有情況標示聲明書_空白範本.docx": "compliance/bsmi-guide-files/07_01_限用物質含有情況標示聲明書_空白範本.docx",
+ "bsmi-guide-files/07_02_商品標籤及商品檢驗標識_空白範本.docx": "compliance/bsmi-guide-files/07_02_商品標籤及商品檢驗標識_空白範本.docx",
+ "bsmi-guide-files/07_03_樣張及其標示位置_空白範本.docx": "compliance/bsmi-guide-files/07_03_樣張及其標示位置_空白範本.docx",
+ "bsmi_cert_analyze.html": "compliance/bsmi_cert_analyze.html",
+ "BSMI_Applicable_Testing_and_Certification_Preparation_Guided_Interaction_Ventilation_Fan.html": "compliance/BSMI_Applicable_Testing_and_Certification_Preparation_Guided_Interaction_Ventilation_Fan.html",
+ "Water_Filter_BSMI_Rules.html": "compliance/Water_Filter_BSMI_Rules.html",
+ "Water-Product-Certification-Navigation.html": "compliance/Water-Product-Certification-Navigation.html",
+ "〔互動式網頁〕能源效率互動教學與試算系統.html": "compliance/〔互動式網頁〕能源效率互動教學與試算系統.html",
+ "(Labeling_Regulations_Explanation)_Product_Labeling_Standards.pdf": "compliance/references/(Labeling_Regulations_Explanation)_Product_Labeling_Standards.pdf",
+ "The_fundamental_principles_of_technical_document_requirements_V1.pdf": "compliance/references/The_fundamental_principles_of_technical_document_requirements_V1.pdf",
+ "Circuit_diagram_identification_examples.pdf": "compliance/references/Circuit_diagram_identification_examples.pdf",
+ "Circuit Diagram.png": "compliance/references/Circuit Diagram.png",
+ "MIRDC_透明.png": "compliance/references/MIRDC_透明.png",
+ "R字軌.png": "compliance/references/R字軌.png",
+ "IEC60335-1_第10節_額定值與量測值容許差判定器.html": "safety-testing/IEC60335-1_第10節_額定值與量測值容許差判定器.html",
+ "PCB_NFT_Step-by-step.html": "safety-testing/PCB_NFT_Step-by-step.html",
+ "Surge.html": "safety-testing/Surge.html",
+ "防火門互動教學.html": "safety-testing/防火門互動教學.html",
+ "2026-11-09_1302_金工中心考題_UL9540A-2026_參考解答.html": "safety-testing/2026-11-09_1302_金工中心考題_UL9540A-2026_參考解答.html",
+ "2026-11-09_1302_金工中心考題_UL9540A-2026_參考解答_舊版.html": "safety-testing/2026-11-09_1302_金工中心考題_UL9540A-2026_參考解答_舊版.html",
+ "UL9540A-2026/2026-11-09_2255_UL9540A_LSFT_3D試驗模擬.html": "safety-testing/UL9540A-2026/2026-11-09_2255_UL9540A_LSFT_3D試驗模擬.html",
+ "UL9540A-2026/videos/Q1.mp4": "safety-testing/UL9540A-2026/videos/Q1.mp4",
+ "UL9540A-2026/videos/Q1.vtt": "safety-testing/UL9540A-2026/videos/Q1.vtt",
+ "UL9540A-2026/videos/Q2.mp4": "safety-testing/UL9540A-2026/videos/Q2.mp4",
+ "UL9540A-2026/videos/Q2.vtt": "safety-testing/UL9540A-2026/videos/Q2.vtt",
+ "UL9540A-2026/videos/Q3.mp4": "safety-testing/UL9540A-2026/videos/Q3.mp4",
+ "UL9540A-2026/videos/Q3.vtt": "safety-testing/UL9540A-2026/videos/Q3.vtt",
+ "UL9540A-2026/videos/Q4.mp4": "safety-testing/UL9540A-2026/videos/Q4.mp4",
+ "UL9540A-2026/videos/Q4.vtt": "safety-testing/UL9540A-2026/videos/Q4.vtt",
+ "Blue_UAS_briefing_v2.1_Strategy_2026-06-10.html": "drones/Blue_UAS_briefing_v2.1_Strategy_2026-06-10.html",
+ "Blue_UAS_briefing_v3_Story_2026-06-10.html": "drones/Blue_UAS_briefing_v3_Story_2026-06-10.html",
+ "15598-1_Dashboard.html": "drones/15598-1_Dashboard.html",
+ "Calm-Dashboard.html": "drones/Calm-Dashboard.html",
+ "diagrams/accessprobe.webp": "drones/diagrams/accessprobe.webp",
+ "diagrams/ballpressure.webp": "drones/diagrams/ballpressure.webp",
+ "diagrams/bulb.webp": "drones/diagrams/bulb.webp",
+ "diagrams/capdischarge.webp": "drones/diagrams/capdischarge.webp",
+ "diagrams/cordpull.webp": "drones/diagrams/cordpull.webp",
+ "diagrams/creepage.webp": "drones/diagrams/creepage.webp",
+ "diagrams/crush.webp": "drones/diagrams/crush.webp",
+ "diagrams/droptest.webp": "drones/diagrams/droptest.webp",
+ "diagrams/earthbond.webp": "drones/diagrams/earthbond.webp",
+ "diagrams/glassfrag.webp": "drones/diagrams/glassfrag.webp",
+ "diagrams/glowwire.webp": "drones/diagrams/glowwire.webp",
+ "diagrams/handle.webp": "drones/diagrams/handle.webp",
+ "diagrams/hipot.webp": "drones/diagrams/hipot.webp",
+ "diagrams/impactball.webp": "drones/diagrams/impactball.webp",
+ "diagrams/ipwater.webp": "drones/diagrams/ipwater.webp",
+ "diagrams/needleflame.webp": "drones/diagrams/needleflame.webp",
+ "diagrams/plugtorque.webp": "drones/diagrams/plugtorque.webp",
+ "diagrams/saltspray.webp": "drones/diagrams/saltspray.webp",
+ "diagrams/stability.webp": "drones/diagrams/stability.webp",
+ "diagrams/surge.webp": "drones/diagrams/surge.webp",
+ "diagrams/temprise.webp": "drones/diagrams/temprise.webp",
+ "diagrams/touchcurrent.webp": "drones/diagrams/touchcurrent.webp",
+ "diagrams/uv.webp": "drones/diagrams/uv.webp",
+ "diagrams/wirelessfod.webp": "drones/diagrams/wirelessfod.webp",
+ "UAV-Cyber_Dashboard.html": "drones/UAV-Cyber_Dashboard.html",
+ "drones.html": "drones/drones.html",
+ "無人機安規儀器清單_合理性查核說明.html": "drones/無人機安規儀器清單_合理性查核說明.html",
+ "無人機安規儀器清單_深度查證.html": "drones/無人機安規儀器清單_深度查證.html",
+ "AI 協作除錯工作流程_V1.html": "ai-and-learning/AI 協作除錯工作流程_V1.html",
+ "AI 協作除錯工作流程_V1_橫.html": "ai-and-learning/AI 協作除錯工作流程_V1_橫.html",
+ "人機協作時代的精準提問力_引導教學.html": "ai-and-learning/人機協作時代的精準提問力_引導教學.html",
+ "人機協作時代的精準提問力_深度對抗查證增補版.html": "ai-and-learning/人機協作時代的精準提問力_深度對抗查證增補版.html",
+ "2026-07-24_1028_CEH-ISO27001-可考證版-台灣訓練課程時間表.html": "ai-and-learning/2026-07-24_1028_CEH-ISO27001-可考證版-台灣訓練課程時間表.html",
+ "PRIVACY_POLICY.html": "policies/PRIVACY_POLICY.html",
+ "doc88_crewler/index.html": "tools/doc88_crewler/index.html",
+ "doc88_crewler/images/01.png": "tools/doc88_crewler/images/01.png",
+ "doc88_crewler/images/02.png": "tools/doc88_crewler/images/02.png",
+ "doc88_crewler/images/03.png": "tools/doc88_crewler/images/03.png",
+ "doc88_crewler/images/04.png": "tools/doc88_crewler/images/04.png",
+ "doc88_crewler/images/05.png": "tools/doc88_crewler/images/05.png",
+ "doc88_crewler/images/extension.zip": "tools/doc88_crewler/images/extension.zip",
+ "doc88_crewler/": "tools/doc88_crewler/index.html",
+ "doc88_crewler": "tools/doc88_crewler/index.html",
+ "doc88_crewler/images/": "tools/doc88_crewler/index.html"
+};
+  var base = '/the-lab/';
+  var path = location.pathname;
+  try { path = decodeURIComponent(path); } catch (e) {}
+  if (path.indexOf(base) === 0) path = path.slice(base.length);
+  var hit = MAP[path];
+  if (hit) {
+    document.documentElement.className = 'moving';
+    location.replace(base + hit.split('/').map(encodeURIComponent).join('/') + location.search + location.hash);
+  }
+  window.__lab404 = { path: path, hit: hit || null };
+})();
+</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f6f8;--bg2:#e9eef3;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;
+  --surface:#ffffff;--hi:rgba(255,255,255,.75);--rim:rgba(255,255,255,.7);
+  --shadow-up:0 2px 4px rgba(31,35,40,.08),0 18px 36px -14px rgba(31,35,40,.28);
+  --accent:#fd8c73;--link:#0969da;--focus:#0969da;--teal:#0b7285;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;
+}
+@media screen and (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1117;--bg2:#121a24;--fg:#e6edf3;--muted:#9198a1;--line:#3d444d;
+    --surface:#161b22;--hi:rgba(255,255,255,.10);--rim:rgba(255,255,255,.14);
+    --shadow-up:0 2px 4px rgba(0,0,0,.4),0 18px 36px -12px rgba(0,0,0,.75);
+    --link:#4493f8;--focus:#4493f8;--teal:#4fc3d4;
+  }
+  :root .g-compliance{--g:#4fc3d4}:root .g-safety-testing{--g:#fb8c5a}:root .g-drones{--g:#7aa7ef}:root .g-ai-and-learning{--g:#9ccc54}:root .g-tools{--g:#f0b04a}
+  :root .btn.primary{color:#0d1117}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg2)}
+html.moving body{visibility:hidden}
+body{
+  margin:0;font-family:var(--font);color:var(--fg);line-height:1.6;font-size:16px;min-height:100vh;
+  background:
+    radial-gradient(900px 520px at 8% -6%,color-mix(in oklab,#0b7285 14%,transparent),transparent 70%),
+    radial-gradient(760px 520px at 100% 18%,color-mix(in oklab,#fd8c73 12%,transparent),transparent 70%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  background-color:var(--bg);background-attachment:fixed;overflow-x:clip;
+}
+.g-compliance{--g:#0b7285}.g-safety-testing{--g:#c2410c}.g-drones{--g:#2459a8}.g-ai-and-learning{--g:#4d7c0f}.g-tools{--g:#a15c07}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.nw{white-space:nowrap}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 48px}
+.repo-bar{padding-top:16px}
+.repo-bar .box{
+  display:flex;align-items:stretch;justify-content:space-between;gap:8px;
+  border:1px solid var(--line);border-radius:6px;padding:0 8px 0 4px;min-height:48px;
+  background:color-mix(in oklab,var(--surface) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:0 1px 0 var(--hi) inset,0 4px 14px -8px rgba(31,35,40,.25);
+}
+.tabs{display:flex;align-items:stretch;gap:4px;margin:0;padding:0;list-style:none;min-width:0}
+.tabs li{display:flex}
+.tabs a{position:relative;display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--fg);text-decoration:none;font-size:14px;border-radius:6px;white-space:nowrap}
+.tabs a .oi{color:var(--muted)}
+.tabs a:hover{background:color-mix(in oklab,var(--fg) 7%,transparent)}
+.tabs .cur{font-weight:600}
+.tabs .cur::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:var(--accent);animation:tabline .6s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes tabline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tools{display:flex;align-items:center}
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:6px;color:var(--muted)}
+.icon-btn:hover{background:color-mix(in oklab,var(--fg) 8%,transparent);color:var(--fg)}
+.readme{padding:28px 0 0}
+.readme h1{margin:0 0 24px;padding-bottom:.3em;font-size:2.25rem;line-height:1.25;font-weight:600;border-bottom:1px solid var(--line)}
+.card{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:18px;
+  border:1px solid color-mix(in oklab,var(--teal) 28%,var(--line));
+  background:color-mix(in oklab,var(--surface) 55%,transparent);
+  box-shadow:var(--shadow-up);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;min-height:360px;
+  animation:rise .6s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.art{width:100%;height:100%;min-height:300px;display:block}
+.art .blob{fill:color-mix(in oklab,var(--teal) 16%,transparent)}
+.art .blob2{fill:color-mix(in oklab,var(--accent) 22%,transparent)}
+.art .ln{fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.art .liq{fill:color-mix(in oklab,var(--teal) 30%,transparent)}
+.art .q{fill:var(--accent);font:700 64px var(--font)}
+.art .bub{fill:color-mix(in oklab,var(--teal) 45%,transparent);animation:bub 3.2s ease-in infinite}
+.art .bub:nth-of-type(2){animation-delay:1.1s}
+.art .bub:nth-of-type(3){animation-delay:2.2s}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.art .fl{animation:sway 4s ease-in-out infinite;transform-origin:170px 230px}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.glass{
+  position:relative;margin:24px 24px 24px 0;padding:28px 28px 24px;border-radius:14px;
+  background:color-mix(in oklab,var(--surface) 62%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid var(--rim);box-shadow:0 1px 0 var(--hi) inset;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--surface)}}
+.code{display:inline-block;font:700 13px var(--mono);letter-spacing:.06em;color:#fff;background:var(--accent);padding:3px 10px;border-radius:999px}
+.glass h2{margin:12px 0 8px;font-size:1.6rem;line-height:1.3}
+.glass p{margin:0 0 12px;color:var(--muted)}
+.path{display:block;margin:0 0 18px;padding:8px 12px;border-radius:8px;font:13px var(--mono);color:var(--fg);background:color-mix(in oklab,var(--fg) 6%,transparent);overflow-wrap:anywhere}
+.path:empty{display:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--surface);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-up)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn svg{width:16px;height:16px}
+.sub{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13.5px;text-decoration:none;color:var(--fg);
+  border:1px solid color-mix(in oklab,var(--g) 35%,var(--line));background:color-mix(in oklab,var(--g) 9%,var(--surface))}
+.chip:hover{background:color-mix(in oklab,var(--g) 18%,var(--surface))}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
+footer{margin-top:28px;text-align:center;font-size:13px;color:var(--muted)}
+@media (max-width:760px){
+  .readme h1{font-size:1.9rem}
+  .card{grid-template-columns:1fr;min-height:0}
+  .art{min-height:0;height:200px}
+  .glass{margin:0 14px 14px;padding:22px 18px 18px}
+  .glass h2{font-size:1.35rem}
+  .wrap{padding:0 16px 40px}
+}
+@media print{
+  body{background:#fff}
+  .repo-bar .tools{display:none}
+  .card,.glass{box-shadow:none;animation:none}
+  .art *{animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="repo-bar">
+  <nav class="box" aria-label="README 工具列">
+    <ul class="tabs">
+      <li><a class="cur" href="/the-lab/README.html"><svg class="oi" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg><span>README</span></a></li>
+      <li><a href="/the-lab/LICENSE"><svg class="oi" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.75.75V2h.985c.304 0 .603.08.867.231l1.29.736c.038.022.08.033.124.033h2.234a.75.75 0 0 1 0 1.5h-.427l2.111 4.692a.75.75 0 0 1-.154.838l-.53-.53.529.531-.001.002-.002.002-.006.006-.006.005-.01.01-.045.04c-.21.176-.441.327-.686.45C14.556 10.78 13.88 11 13 11a4.498 4.498 0 0 1-2.023-.454 3.544 3.544 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L12.178 4.5h-.162c-.305 0-.604-.079-.868-.231l-1.29-.736a.245.245 0 0 0-.124-.033H8.75V13h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5V3.5h-.984a.245.245 0 0 0-.124.033l-1.289.737c-.265.15-.564.23-.869.23h-.162l2.112 4.692a.75.75 0 0 1-.154.838l-.53-.53.529.531-.001.002-.002.002-.006.006-.016.015-.045.04c-.21.176-.441.327-.686.45C4.556 10.78 3.88 11 3 11a4.498 4.498 0 0 1-2.023-.454 3.544 3.544 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L2.178 4.5H1.75a.75.75 0 0 1 0-1.5h2.234a.249.249 0 0 0 .125-.033l1.288-.737c.265-.15.564-.23.869-.23h.984V.75a.75.75 0 0 1 1.5 0Zm2.945 8.477c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L13 6.327Zm-10 0c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L3 6.327Z"/></svg><span>MIT license</span></a></li>
+    </ul>
+    <div class="tools">
+      <a class="icon-btn" href="https://github.com/Lance1102/the-lab" aria-label="在 GitHub 查看 repo" title="在 GitHub 查看 repo"><svg class="oi" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"/></svg></a>
+    </div>
+  </nav>
+</header>
+<main class="readme" id="main">
+  <h1>The Lab</h1>
+  <section class="card" aria-labelledby="h404">
+    <svg class="art" viewBox="0 0 340 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <circle class="blob" cx="170" cy="160" r="118"/>
+      <circle class="blob2" cx="262" cy="70" r="40"/>
+      <g class="fl">
+        <path class="liq" d="M108 214l24-44h76l24 44a14 14 0 0 1-12 21H120a14 14 0 0 1-12-21z"/>
+        <path class="ln" d="M146 60h48M152 60v62l-46 86a18 18 0 0 0 16 27h96a18 18 0 0 0 16-27l-46-86V60"/>
+        <circle class="bub" cx="150" cy="200" r="5"/><circle class="bub" cx="176" cy="210" r="4"/><circle class="bub" cx="198" cy="196" r="6"/>
+        <text class="q" x="148" y="176">?</text>
+      </g>
+      <path class="ln" d="M40 268h260" opacity=".45"/>
+    </svg>
+    <div class="glass">
+      <span class="code nw">404</span>
+      <h2 id="h404">這個實驗不在架上</h2>
+      <p>網址可能打錯了，或這一頁已經下架。2026-11-29 起頁面依主題分資料夾，舊網址大多會自動帶你過去；沒有帶過去的，就是找不到對應的新位置。</p>
+      <code class="path" id="req"></code>
+      <div class="actions">
+        <a class="btn primary" href="/the-lab/README.html"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z"/></svg>回到首頁</a>
+        <a class="btn" href="https://github.com/Lance1102/the-lab/issues">回報失效連結</a>
+      </div>
+      <p class="sub">或從分類找起</p>
+      <ul class="chips"><li><a class="chip g-compliance" href="/the-lab/README.html#compliance"><span class="dot" aria-hidden="true"></span>法規、標示與認證準備</a></li><li><a class="chip g-safety-testing" href="/the-lab/README.html#safety-testing"><span class="dot" aria-hidden="true"></span>安規試驗</a></li><li><a class="chip g-drones" href="/the-lab/README.html#drones"><span class="dot" aria-hidden="true"></span>無人機</a></li><li><a class="chip g-ai-and-learning" href="/the-lab/README.html#ai-and-learning"><span class="dot" aria-hidden="true"></span>AI 協作與學習</a></li><li><a class="chip g-tools" href="/the-lab/README.html#tools"><span class="dot" aria-hidden="true"></span>工具</a></li></ul>
+    </div>
+  </section>
+  <footer>The Lab · <a href="/the-lab/LICENSE">MIT License</a> · <a href="https://github.com/Lance1102/the-lab">GitHub</a></footer>
+</main>
+</div>
+<script>
+(function () {
+  var s = window.__lab404 || {};
+  var el = document.getElementById('req');
+  if (el && s.path) el.textContent = '/the-lab/' + s.path;
+})();
+</script>
+</body>
+</html>
