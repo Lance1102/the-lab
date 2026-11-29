@@ -18,10 +18,12 @@
 - `404.html`：舊網址對照表，所有搬走的頁面、PDF、圖片與舊資料夾網址都自動導向新位置，讓已分享出去的連結繼續有效；根目錄不留轉址頁。頁面樣式與 README.html 一致（同款標頭列、毛玻璃卡片、淺／深色模式），顯示找不到的網址並提供回首頁與分類入口。
 - `.nojekyll`：關閉 Jekyll，避免 `README.md` 被轉成與 `README.html` 同名的頁面。
 - `INDEX.md`（完整檔案清單）、`CLAUDE.md`（維護規則）、本檔。
+- `.gitattributes`：`CLAUDE.md`、`INDEX.md`、`CHANGELOG.md` 不放進 Release 的 Source code 壓縮檔（仍在 repo 內）。
 - 原本沒列在首頁的 9 頁補上：Calm-Dashboard、Surge、drones、AI 協作除錯流程 ×2、精準提問力 ×2、無人機儀器清單查核 ×2。
 
 ### 變更
 - `README.md` 改寫：分類導覽表、心智圖、每頁標籤與版本、延伸頁面摺疊、資料夾結構說明。
+- `README.html` 所有連結改為新開分頁（頁內錨點除外）。
 - 頁面內寫死的完整網址改成新路徑（通風扇認證準備引導、UL 9540A 互動教學）。
 - Doc88 全能下載助手 v1.2.0 頁：
   - YouTube 影片換成五段互動示範。
