@@ -40,6 +40,7 @@
 | AI 協作與學習 | [CEH 與 ISO 27001 可考證訓練課程時間表](ai-and-learning/2026-07-24_1028_CEH-ISO27001-%E5%8F%AF%E8%80%83%E8%AD%89%E7%89%88-%E5%8F%B0%E7%81%A3%E8%A8%93%E7%B7%B4%E8%AA%B2%E7%A8%8B%E6%99%82%E9%96%93%E8%A1%A8.html) | `ai-and-learning/2026-07-24_1028_CEH-ISO27001-可考證版-台灣訓練課程時間表.html` | 課程整理 | 2026-07-24 |
 | 工具 | [Doc88 全能下載助手](tools/doc88_crewler/index.html) | `tools/doc88_crewler/index.html` | 瀏覽器擴充 | v1.3.0 / 2026-11-29 |
 | 工具 | [OrbitFlow 隱私權政策（Privacy Policy）](policies/PRIVACY_POLICY.html) | `policies/PRIVACY_POLICY.html` | HTML | — |
+| 創意與動畫 | [第 2027 盞燈：揮別 2026 的跨年煙火](creative/new-year-2027-fireworks.html) | `creative/new-year-2027-fireworks.html` | 3D 動畫 | v1.0 / 2027-01-01 |
 
 ## 附屬資源資料夾
 

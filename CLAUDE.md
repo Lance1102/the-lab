@@ -13,6 +13,7 @@
 | `drones/` | 無人機安規、資安、儀器清單、簡報；`diagrams/` 是兩個 Dashboard 共用的示意圖 |
 | `ai-and-learning/` | AI 協作方法、進修課程 |
 | `tools/` | 自製工具的說明頁（`doc88_crewler/`：Doc88 瀏覽器擴充的安裝頁與 `extension.zip`） |
+| `creative/` | 創意與動畫（跨年煙火〈第 2027 盞燈〉；單檔由外部專案建置後複製進來，不在這裡手改） |
 | `policies/` | 對外政策文件（OrbitFlow 隱私權政策） |
 | 根目錄 | `README.md`、`README.html`（卡片首頁）、`INDEX.md`、`index.html`（導向 README.html）、`404.html`、`.nojekyll`、`LICENSE` |
 

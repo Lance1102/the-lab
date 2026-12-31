@@ -10,7 +10,7 @@
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-%E7%B7%9A%E4%B8%8A%E7%80%8F%E8%A6%BD-2ea44f?logo=github)](https://lance1102.github.io/the-lab/README.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Pages](https://img.shields.io/badge/%E9%A0%81%E9%9D%A2-30-orange)
+![Pages](https://img.shields.io/badge/%E9%A0%81%E9%9D%A2-31-orange)
 ![Language](https://img.shields.io/badge/%E8%AA%9E%E8%A8%80-%E6%AD%A3%E9%AB%94%E4%B8%AD%E6%96%87-red)
 
 **[🌐 開啟卡片式首頁](https://lance1102.github.io/the-lab/README.html)**
@@ -28,6 +28,7 @@
 | 🛸 [**無人機**](#drones) | 無人機安規、資安與實驗室建置：標準對照儀表板、儀器清單查核與策略簡報。 | 8 |
 | 🧠 [**AI 協作與學習**](#ai-and-learning) | 與 AI 協作的方法論，以及進修課程整理。 | 5 |
 | 🧰 [**工具**](#tools) | 自己用、也分享出來的小工具。 | 1 |
+| 🎆 [**創意與動畫**](#creative) | 用故事和即時運算的畫面做的作品，純欣賞也能動手玩。 | 1 |
 
 > [!TIP]
 > 每個連結都直接開啟線上頁面（GitHub Pages），不需要下載或安裝。想看卡片版首頁，請開 [README.html](https://lance1102.github.io/the-lab/README.html)。
@@ -64,6 +65,8 @@ mindmap
       CEH 與 ISO 27001 可考證訓練課程時間表
     工具
       Doc88 全能下載助手
+    創意與動畫
+      第 2027 盞燈：揮別 2026 的跨年煙火
 ```
 
 ---
@@ -308,6 +311,22 @@ Chrome / Edge 擴充功能：無損擷取、千頁文件逐頁快取與斷點續
 
 ---
 
+<a id="creative"></a>
+
+## 🎆 創意與動畫 · Creative
+
+> 用故事和即時運算的畫面做的作品，純欣賞也能動手玩。
+
+### [第 2027 盞燈：揮別 2026 的跨年煙火](https://lance1102.github.io/the-lab/creative/new-year-2027-fireworks.html)
+
+`3D 動畫` `v1.0` `2027-01-01`
+
+一朵仙女棒的星火飛進 2026 架無人機之中，午夜成為第 2027 盞燈。3 分 10 秒的煙火與無人機夜空秀，22 種花型，看完可以自己點夜空放煙火。
+
+<p align="right"><a href="#top">⬆ 回到頂端</a></p>
+
+---
+
 ## 📁 資料夾結構
 
 ```text
@@ -317,6 +336,7 @@ the-lab/
 ├── drones/              無人機（含 diagrams/ 試驗示意圖）
 ├── ai-and-learning/     AI 協作與學習
 ├── tools/               工具（doc88_crewler 瀏覽器擴充）
+├── creative/            創意與動畫（跨年煙火）
 ├── policies/            政策文件
 ├── README.md / README.html / INDEX.md
 └── 404.html             舊網址自動轉到新位置
